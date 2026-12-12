@@ -4,6 +4,10 @@ Repository: `mireksson/games.tld-survivalbody`
 
 Description: SurvivalBody — Simplified body energy and warmth simulation for The Long Dark.
 
+The [TLD mod-list manifest](tldmods.json) describes the published release for
+tldmods.net. See [registration and update instructions](tldmods-registration.md)
+for the maintainer submission and future release checklist.
+
 This `.meta` folder contains local helpers for creating and configuring a Git
 repository with a clean public `main` branch and a separate private `dev`
 development branch. Main commits and pushes are handled manually in Visual
