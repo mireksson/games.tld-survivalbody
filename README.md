@@ -35,6 +35,38 @@ zeobviouslyfakeacc, whose source code served as the reference implementation.
 
 ![SurvivalBody gameplay HUD showing body weight change, temperatures and body warmth](Images/survivalbody-gameplay-hud.png)
 
+## Download and installation
+
+Download **SurvivalBody-0.9.261212.zip** from [GitHub Releases](https://github.com/mireksson/games.tld-survivalbody/releases).
+Use the binary ZIP under **Assets**; GitHub's source archives are for developers.
+
+Tested with **Windows x64, The Long Dark 2.61, MelonLoader 0.7.2,
+ModSettings 2.2.6 and ModData 1.6.5**.
+
+1. Install MelonLoader and the two required mods using the
+   [dependency downloads and installation guide](DEPENDENCIES.md#playing-the-mod).
+2. With the game closed, extract the release ZIP and copy `SurvivalBody.dll` into
+   `<game>/Mods/`. Keep `LICENSE` and `THIRD_PARTY_NOTICES.md` with the installation.
+3. Launch the game and open **Options > Mod Settings > SurvivalBody**.
+
+The JSON configuration files are created automatically on first launch.
+Players do not need the source code, a .NET SDK, or the `.external` build folder.
+
+## Contents
+
+- [Body reserves and hunger](#body-reserves-and-hunger)
+- [Body weight](#body-weight)
+- [Activity calorie expenditure](#activity-calorie-expenditure)
+- [Cold thermogenesis](#cold-thermogenesis)
+- [Travois expenditure](#travois-expenditure)
+- [Food energy](#food-energy)
+- [Body thermoregulation](#body-thermoregulation)
+- [Information displays](#information-displays)
+- [Saved state and configuration](#saved-state-and-configuration)
+- [Possible enhancements](#possible-enhancements-for-the-next-version)
+- [Installation and build](#installation-and-build)
+- [Source architecture](#source-architecture)
+
 Each system below states its relationship to the game:
 
 - **Simulation: overridden** — SurvivalBody replaces the specified game calculation while enabled.
@@ -47,12 +79,6 @@ at 75 kg; the walking/running warmth sliders remain the final two options.
 ## Body reserves and hunger
 
 **Simulation: overridden**
-
-Three separate classes handle the simulation, coordinated by the session:
-
-- `FullnessSimulation`: the hunger/fullness indicator and its expenditure debit.
-- `BodyEnergySimulation`: the usable energy deposit and its body-mass reference.
-- `BodyWarmthSimulation`: retained heat, reserve warmth and cold-related warmth.
 
 Eating 800 kcal immediately credits **800 kcal to the body deposit** and **800 units
 to fullness**. Spending 300 kcal removes **300 from each**. Fullness is a parallel
@@ -77,10 +103,6 @@ The game supplies food portions, food effects, thirst, activity and simulated ti
 Its normal activity debit is suppressed during native calorie-reserve updates; SurvivalBody applies
 one shared expenditure calculation to fullness and energy. Interrupted meals credit
 only the portion actually consumed. Sleep and accelerated tasks use the same path.
-
-Save format v6 stores the energy deposit independently. Older saves migrate their
-previous usable hunger calories into the deposit once, preserving total energy and
-body weight. Fullness continues to use the native per-save hunger value.
 
 | Setting | Default | Effect |
 | --- | ---: | --- |
@@ -298,7 +320,7 @@ The debug row is hidden; its proposed settings switch remains commented out.
 **Simulation: complemented**
 
 ModData stores each survival game's reserves, nourishment score, retained activity/cold heat,
-fuel strain, body-mass reference and tissue composition. The current schema is version 6;
+fuel strain, body-mass reference and tissue composition;
 older supported saves migrate without resetting reserves or introducing a weight jump.
 Movement sampling restarts after loading and needs no persistent history.
 
@@ -346,6 +368,16 @@ External binaries, cached installers and build output are Git-ignored and are no
 included in source archives. Restore dependencies using the guide after cloning.
 
 ## Source architecture
+
+Three separate classes handle the simulation, coordinated by the session:
+
+- `FullnessSimulation`: the hunger/fullness indicator and its expenditure debit.
+- `BodyEnergySimulation`: the usable energy deposit and its body-mass reference.
+- `BodyWarmthSimulation`: retained heat, reserve warmth and cold-related warmth.
+
+Save format v6 stores the energy deposit independently. Older supported saves migrate
+their previous usable hunger calories into the deposit once, preserving total energy
+and body weight. Fullness continues to use the native per-save hunger value.
 
 One C# project in `src/SurvivalBody`, separated by namespace:
 
