@@ -12,34 +12,37 @@ versions, beta status and known limitations. It does not enable automatic updati
 `gameversion` is left empty: the listing makes no claim that a particular DLC is
 required. The recorded test environment is Windows x64 Survival Mode.
 
-## Submit the prepared registration
+## Registration status
+
+Submitted on 12 December 2026:
+[PR #7 — Add SurvivalBody author manifest](https://github.com/TLD-Mods/ModLists/pull/7).
+At the last check, the PR was open and had not been merged. Do not create a
+duplicate submission. The manifest is already published on SurvivalBody's `main`.
 
 The registration branch adds only our manifest URL to the active `lists` array in
 `TLD-Mods/ModLists`'s `SiteData.json`. It does not copy our binaries or source into
 the catalog repository.
 
-1. Sign in to GitHub as `mireksson` and open the
-   [prepared comparison](https://github.com/TLD-Mods/ModLists/compare/master...mireksson:ModLists:add-survivalbody?expand=1).
-2. Verify the base is `TLD-Mods/ModLists:master` and the head is
-   `mireksson/ModLists:add-survivalbody`. Review the one-line addition in
-   `SiteData.json`.
-3. Click **Create pull request**, use the title and description below, review
-   the submission, then submit it.
-4. Wait for maintainer review. An open or merged PR is not proof the live website
-   has refreshed. Verify that SurvivalBody appears on [tldmods.net](https://tldmods.net/),
-   that the download works, and that both dependencies are shown.
+1. Follow PR #7 for maintainer feedback. Registration changes belong on
+   `mireksson/ModLists:add-survivalbody`; changes there update the existing PR.
+2. Maintain our release metadata in this repository's `.meta/tldmods.json` and
+   publish it on `main`. The PR registers that stable public URL.
+3. After acceptance, verify that SurvivalBody appears on [tldmods.net](https://tldmods.net/),
+   that the download works, and that both dependencies are shown. An open or merged
+   PR alone does not establish that the live website has refreshed.
 
-No registration PR is submitted by these preparation steps. Maintainers control
-catalog inclusion and may request changes or prefer a Discord submission.
+The source repository, binary release and author manifest are maintained by
+`mireksson`. The separate `TLD-Mods/ModLists` maintainers control catalog inclusion
+and may request changes or prefer a Discord submission.
 The site links its [modding Discord](https://tldmods.net/) in its navigation.
 
-### Pull request title
+### Submitted pull request title
 
 ```text
 Add SurvivalBody author manifest
 ```
 
-### Pull request description
+### Submitted pull request description
 
 ```markdown
 Registers mireksson's SurvivalBody version-2 author manifest in the active list sources.
