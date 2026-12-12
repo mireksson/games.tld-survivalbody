@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <RootNamespace>SurvivalBody</RootNamespace>
+    <AssemblyName>SurvivalBody</AssemblyName>
+    <Authors>Mirek Marcinkowski (mireksson)</Authors>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DebugType>embedded</DebugType>
+    <Version>0.9.261212</Version>
+    <AssemblyVersion>0.9.2612.12</AssemblyVersion>
+    <FileVersion>0.9.2612.12</FileVersion>
+    <DependencyPath>$(MSBuildProjectDirectory)/../../.external</DependencyPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Mod/Options/FoodCalories.json" />
+    <None Remove="Mod/Options/CalorieExpenditure.json" />
+    <EmbeddedResource Include="Mod/Options/CalorieExpenditure.json" LogicalName="SurvivalBody.CalorieExpenditure.json">
+      <Visible>true</Visible>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>SurvivalBody/CalorieExpenditure.json</TargetPath>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mod/Options/FoodCalories.json" LogicalName="SurvivalBody.FoodCalories.json">
+      <Visible>true</Visible>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>SurvivalBody/FoodCalories.json</TargetPath>
+    </EmbeddedResource>
+    <Reference Include="$(DependencyPath)/*.dll" Private="false" />
+    <None Include="../../README.md" Link="README.md" />
+    <None Include="../../DEPENDENCIES.md" Link="DEPENDENCIES.md" />
+    <None Include="../../.editorconfig" Link=".editorconfig" />
+    <None Include="../../.gitignore" Link=".gitignore" />
+    <None Include="../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="ValidateGameReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DependencyPath)/MelonLoader.dll') Or !Exists('$(DependencyPath)/0Harmony.dll') Or !Exists('$(DependencyPath)/Il2CppInterop.Runtime.dll') Or !Exists('$(DependencyPath)/Il2CppInterop.Common.dll')" Text="MelonLoader build assemblies are missing from $(DependencyPath). See DEPENDENCIES.md for download and setup instructions." />
+    <Error Condition="!Exists('$(DependencyPath)/Assembly-CSharp.dll')" Text="Generated TLD assemblies are missing from $(DependencyPath). See DEPENDENCIES.md for the complete file map and generation instructions." />
+    <Error Condition="!Exists('$(DependencyPath)/ModData.dll') Or !Exists('$(DependencyPath)/ModSettings.dll')" Text="ModData.dll and ModSettings.dll are required in $(DependencyPath). See DEPENDENCIES.md." />
+  </Target>
+</Project>

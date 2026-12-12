@@ -1,0 +1,573 @@
+{
+  "Version": 1,
+  "Sources": {
+    "HealthCanada": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/nutrient-value-some-common-foods-2008.html",
+    "CookedGame": "https://www.nifa.usda.gov/sites/default/files/resource/Big%20Game%20from%20hunt%20to%20home.pdf#page=25",
+    "RawGame": "https://newsreleasearchive.adfg.alaska.gov/index.cfm?adfg=hunting.eating",
+    "USDA": "https://fdc.nal.usda.gov/",
+    "Estimate": "Representative recipe/species/package estimate; see Notes. Not a laboratory measurement of the fictional product.",
+    "Game": "Native medicinal supplement; deliberately outside the food rebalance."
+  },
+  "Foods": {
+    "GEAR_AcornCoffeeCup": {
+      "Source": "Estimate",
+      "Notes": "Unsweetened roasted-acorn infusion, not eating the grounds; herbal-tea proxy, 250 mL.",
+      "KcalPerItem": 3.0
+    },
+    "GEAR_AcornCooked": {
+      "KcalPer100g": 387.0,
+      "Source": "Estimate",
+      "Notes": "Raw acorn USDA density (387 kcal/100 g) used as a kernel proxy. Leaching and water uptake are not simulated; cooked wet acorns may be less energy-dense."
+    },
+    "GEAR_AcornCookedBig": {
+      "KcalPer100g": 387.0,
+      "Source": "Estimate",
+      "Notes": "Raw acorn USDA density (387 kcal/100 g) used as a kernel proxy. Leaching and water uptake are not simulated; cooked wet acorns may be less energy-dense."
+    },
+    "GEAR_AirlineFoodChick": {
+      "Source": "Estimate",
+      "Notes": "Representative complete chicken airline meal; assumed meal serving including sides.",
+      "KcalPerItem": 600.0
+    },
+    "GEAR_AirlineFoodVeg": {
+      "Source": "Estimate",
+      "Notes": "Representative complete vegetarian airline meal.",
+      "KcalPerItem": 500.0
+    },
+    "GEAR_AnimalFat": {
+      "KcalPer100g": 902.0,
+      "Source": "HealthCanada",
+      "Notes": "Rendered animal fat, 9.02 kcal/g."
+    },
+    "GEAR_BeefJerky": {
+      "Source": "USDA",
+      "Notes": "410 kcal/100 g dried beef; assumed 50 g edible packet.",
+      "KcalPerItem": 205.0
+    },
+    "GEAR_BirchbarkTea": {
+      "Source": "HealthCanada",
+      "Notes": "Unsweetened herbal infusion, 250 mL proxy; bark not eaten.",
+      "KcalPerItem": 3.0
+    },
+    "GEAR_BottleCaffeine": {
+      "Source": "Game",
+      "Notes": "Medicinal supplement; keep game calories.",
+      "UseGameCalories": true
+    },
+    "GEAR_BottleVitaminC": {
+      "Source": "Game",
+      "Notes": "Medicinal supplement; keep game calories.",
+      "UseGameCalories": true
+    },
+    "GEAR_Broth": {
+      "KcalPer100g": 7.0,
+      "Source": "HealthCanada",
+      "Notes": "Ready-to-serve chicken broth, rounded representative density."
+    },
+    "GEAR_BurdockPrepared": {
+      "KcalPer100g": 72.0,
+      "Source": "USDA",
+      "Notes": "Raw burdock root proxy; boiled root differs."
+    },
+    "GEAR_BurdockTea": {
+      "Source": "HealthCanada",
+      "Notes": "Unsweetened herbal infusion, 250 mL proxy; root solids not eaten.",
+      "KcalPerItem": 3.0
+    },
+    "GEAR_CandyBar": {
+      "Source": "HealthCanada",
+      "Notes": "Milk chocolate, 50 g bar: 268 kcal.",
+      "KcalPerItem": 268.0
+    },
+    "GEAR_CannedBeans": {
+      "Source": "Estimate",
+      "Notes": "Baked beans, assumed 400 g edible can at 105 kcal/100 g.",
+      "KcalPerItem": 420.0
+    },
+    "GEAR_CannedBeansB": {
+      "Source": "Estimate",
+      "Notes": "Same baked beans, assumed 200 g edible smaller can.",
+      "KcalPerItem": 210.0
+    },
+    "GEAR_CannedCorn": {
+      "Source": "Estimate",
+      "Notes": "Canned sweet corn, assumed 200 g edible drained contents at 86 kcal/100 g.",
+      "KcalPerItem": 172.0
+    },
+    "GEAR_CannedHam": {
+      "Source": "Estimate",
+      "Notes": "Canned ham, assumed 200 g edible contents at 180 kcal/100 g.",
+      "KcalPerItem": 360.0
+    },
+    "GEAR_CannedPeasAndCarrots": {
+      "Source": "Estimate",
+      "Notes": "Canned peas/carrots, assumed 200 g edible contents at 55 kcal/100 g.",
+      "KcalPerItem": 110.0
+    },
+    "GEAR_CannedPineapple": {
+      "Source": "Estimate",
+      "Notes": "Canned pineapple, assumed 200 g edible fruit/juice at 60 kcal/100 g.",
+      "KcalPerItem": 120.0
+    },
+    "GEAR_CannedSardines": {
+      "Source": "USDA",
+      "Notes": "Oil-packed sardines, assumed 100 g edible drained tin at 208 kcal/100 g.",
+      "KcalPerItem": 208.0
+    },
+    "GEAR_Carrot": {
+      "KcalPer100g": 41.0,
+      "Source": "USDA",
+      "Notes": "Raw carrot."
+    },
+    "GEAR_CattailPlant": {
+      "Source": "Estimate",
+      "Notes": "Young edible cattail shoot proxy: assumed 100 g edible portion, roughly 25 kcal/100 g; not dried rhizome flour.",
+      "KcalPerItem": 25.0
+    },
+    "GEAR_CattailStalk": {
+      "Source": "Estimate",
+      "Notes": "Young edible cattail shoot proxy: assumed 100 g edible portion, roughly 25 kcal/100 g; game mass is abstract.",
+      "KcalPerItem": 25.0
+    },
+    "GEAR_Cereal_A": {
+      "Source": "Estimate",
+      "Notes": "Sweetened dry breakfast cereal, assumed 100 g edible box portion at 375 kcal/100 g.",
+      "KcalPerItem": 375.0
+    },
+    "GEAR_CoffeeCup": {
+      "Source": "HealthCanada",
+      "Notes": "Unsweetened brewed coffee, approximately 250 mL; no milk or sugar.",
+      "KcalPerItem": 2.0
+    },
+    "GEAR_CondensedMilk": {
+      "Source": "USDA",
+      "Notes": "Sweetened condensed milk, assumed 300 g edible can at 321 kcal/100 g.",
+      "KcalPerItem": 963.0
+    },
+    "GEAR_CookedBannock": {
+      "KcalPer100g": 300.0,
+      "Source": "Estimate",
+      "Notes": "Pan-fried plain bannock; representative bread/fat recipe."
+    },
+    "GEAR_CookedBannockAcorn": {
+      "KcalPer100g": 330.0,
+      "Source": "Estimate",
+      "Notes": "Bannock with acorn flour; representative recipe."
+    },
+    "GEAR_CookedBarPemmican": {
+      "KcalPer100g": 550.0,
+      "Source": "Estimate",
+      "Notes": "Dried lean meat, rendered fat and berries; representative recipe."
+    },
+    "GEAR_CookedBigMouthBass_TallTales": {
+      "KcalPer100g": 124.0,
+      "Source": "Estimate",
+      "Notes": "Freshwater bass proxy. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedBurbot": {
+      "KcalPer100g": 115.0,
+      "Source": "USDA",
+      "Notes": "Burbot. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedCohoSalmon": {
+      "KcalPer100g": 139.0,
+      "Source": "USDA",
+      "Notes": "Wild coho salmon; raw/cooked records use different samples. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedFishcakes": {
+      "KcalPer100g": 200.0,
+      "Source": "Estimate",
+      "Notes": "Fish/potato cakes; representative recipe."
+    },
+    "GEAR_CookedGoldeye": {
+      "KcalPer100g": 160.0,
+      "Source": "Estimate",
+      "Notes": "Oily freshwater fish proxy; no direct goldeye match. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedLakeWhiteFish": {
+      "KcalPer100g": 172.0,
+      "Source": "USDA",
+      "Notes": "Whitefish. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedMeatBear": {
+      "KcalPer100g": 259.0,
+      "Source": "CookedGame",
+      "Notes": "Cooked bear, USDA-derived extension table."
+    },
+    "GEAR_CookedMeatCougar": {
+      "KcalPer100g": 158.0,
+      "Source": "Estimate",
+      "Notes": "Cooked lean wild meat proxy; no direct cougar composition record."
+    },
+    "GEAR_CookedMeatDeer": {
+      "KcalPer100g": 158.0,
+      "Source": "CookedGame",
+      "Notes": "Cooked deer, USDA-derived extension table."
+    },
+    "GEAR_CookedMeatMoose": {
+      "KcalPer100g": 134.0,
+      "Source": "CookedGame",
+      "Notes": "Cooked moose, USDA-derived extension table."
+    },
+    "GEAR_CookedMeatPtarmigan": {
+      "KcalPer100g": 180.0,
+      "Source": "Estimate",
+      "Notes": "Cooked lean game bird proxy."
+    },
+    "GEAR_CookedMeatRabbit": {
+      "KcalPer100g": 173.0,
+      "Source": "USDA",
+      "Notes": "Wild rabbit, cooked stewed; USDA SR Legacy."
+    },
+    "GEAR_CookedMeatWolf": {
+      "KcalPer100g": 158.0,
+      "Source": "Estimate",
+      "Notes": "Cooked lean wild meat proxy; no direct wolf composition record."
+    },
+    "GEAR_CookedPancake": {
+      "KcalPer100g": 227.0,
+      "Source": "HealthCanada",
+      "Notes": "Plain prepared pancakes, rounded representative density."
+    },
+    "GEAR_CookedPancakeAcorn": {
+      "KcalPer100g": 250.0,
+      "Source": "Estimate",
+      "Notes": "Acorn-flour pancake recipe proxy."
+    },
+    "GEAR_CookedPancakePeach": {
+      "KcalPer100g": 210.0,
+      "Source": "Estimate",
+      "Notes": "Peach pancake recipe proxy, water-rich fruit included."
+    },
+    "GEAR_CookedPieFishermans": {
+      "KcalPer100g": 130.0,
+      "Source": "Estimate",
+      "Notes": "Fish and potato pie recipe proxy."
+    },
+    "GEAR_CookedPieForagers": {
+      "KcalPer100g": 230.0,
+      "Source": "Estimate",
+      "Notes": "Vegetable/mushroom pastry recipe proxy."
+    },
+    "GEAR_CookedPieMeat": {
+      "KcalPer100g": 260.0,
+      "Source": "Estimate",
+      "Notes": "Meat pastry recipe proxy."
+    },
+    "GEAR_CookedPiePeach": {
+      "KcalPer100g": 230.0,
+      "Source": "HealthCanada",
+      "Notes": "Fruit pie proxy; fictional recipe varies."
+    },
+    "GEAR_CookedPiePredator": {
+      "KcalPer100g": 260.0,
+      "Source": "Estimate",
+      "Notes": "Meat pastry recipe proxy."
+    },
+    "GEAR_CookedPiePtarmigan": {
+      "KcalPer100g": 260.0,
+      "Source": "Estimate",
+      "Notes": "Poultry pastry recipe proxy."
+    },
+    "GEAR_CookedPieRabbit": {
+      "KcalPer100g": 260.0,
+      "Source": "Estimate",
+      "Notes": "Lean meat pastry recipe proxy."
+    },
+    "GEAR_CookedPieRoseHip": {
+      "KcalPer100g": 230.0,
+      "Source": "Estimate",
+      "Notes": "Fruit pastry recipe proxy."
+    },
+    "GEAR_CookedPieVenison": {
+      "KcalPer100g": 260.0,
+      "Source": "Estimate",
+      "Notes": "Lean meat pastry recipe proxy."
+    },
+    "GEAR_CookedPorridge": {
+      "KcalPer100g": 71.0,
+      "Source": "USDA",
+      "Notes": "Oatmeal cooked in water; edible cooked weight, not dry oats."
+    },
+    "GEAR_CookedPorridgeFruit": {
+      "KcalPer100g": 90.0,
+      "Source": "Estimate",
+      "Notes": "Cooked oatmeal with fruit; representative recipe."
+    },
+    "GEAR_CookedRainbowTrout": {
+      "KcalPer100g": 169.0,
+      "Source": "USDA",
+      "Notes": "Wild raw trout and representative cooked rainbow trout. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedRedIrishLord": {
+      "KcalPer100g": 115.0,
+      "Source": "Estimate",
+      "Notes": "Lean sculpin fish proxy; no direct red Irish lord match. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedRockfish": {
+      "KcalPer100g": 121.0,
+      "Source": "USDA",
+      "Notes": "Pacific rockfish. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedSmallMouthBass": {
+      "KcalPer100g": 124.0,
+      "Source": "USDA",
+      "Notes": "Freshwater bass. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_CookedSoupPotato": {
+      "KcalPer100g": 60.0,
+      "Source": "Estimate",
+      "Notes": "Prepared potato soup recipe proxy."
+    },
+    "GEAR_CookedSoupPtarmigan": {
+      "KcalPer100g": 50.0,
+      "Source": "Estimate",
+      "Notes": "Prepared poultry soup recipe proxy."
+    },
+    "GEAR_CookedSoupRabbit": {
+      "KcalPer100g": 50.0,
+      "Source": "Estimate",
+      "Notes": "Prepared lean meat soup recipe proxy."
+    },
+    "GEAR_CookedStewMeat": {
+      "KcalPer100g": 100.0,
+      "Source": "Estimate",
+      "Notes": "Prepared meat and vegetable stew proxy."
+    },
+    "GEAR_CookedStewPtarmigan": {
+      "KcalPer100g": 90.0,
+      "Source": "Estimate",
+      "Notes": "Prepared poultry and vegetable stew proxy."
+    },
+    "GEAR_CookedStewRabbit": {
+      "KcalPer100g": 90.0,
+      "Source": "Estimate",
+      "Notes": "Prepared lean meat and vegetable stew proxy."
+    },
+    "GEAR_CookedStewTrout": {
+      "KcalPer100g": 90.0,
+      "Source": "Estimate",
+      "Notes": "Prepared fish and vegetable stew proxy."
+    },
+    "GEAR_CookedStewVegetables": {
+      "KcalPer100g": 60.0,
+      "Source": "Estimate",
+      "Notes": "Prepared vegetable stew proxy."
+    },
+    "GEAR_CookedStewVenison": {
+      "KcalPer100g": 90.0,
+      "Source": "Estimate",
+      "Notes": "Prepared lean meat and vegetable stew proxy."
+    },
+    "GEAR_Crackers": {
+      "Source": "HealthCanada",
+      "Notes": "Saltine crackers, assumed 100 g edible box portion at 421 kcal/100 g.",
+      "KcalPerItem": 421.0
+    },
+    "GEAR_CuredFish": {
+      "KcalPer100g": 300.0,
+      "Source": "Estimate",
+      "Notes": "Dried/salted fish proxy; residual moisture varies."
+    },
+    "GEAR_CuredMeat": {
+      "KcalPer100g": 410.0,
+      "Source": "USDA",
+      "Notes": "Dried beef jerky proxy; species and moisture vary."
+    },
+    "GEAR_DogFood": {
+      "Source": "Estimate",
+      "Notes": "Canned wet dog food, assumed 300 g edible contents at 100 kcal/100 g; formulation varies.",
+      "KcalPerItem": 300.0
+    },
+    "GEAR_DriedApples": {
+      "Source": "USDA",
+      "Notes": "Dried apples, assumed 100 g edible portion at 243 kcal/100 g.",
+      "KcalPerItem": 243.0
+    },
+    "GEAR_EnergyBar": {
+      "Source": "Estimate",
+      "Notes": "Dense energy bar, assumed 100 g edible portion at 400 kcal/100 g.",
+      "KcalPerItem": 400.0
+    },
+    "GEAR_GranolaBar": {
+      "Source": "HealthCanada",
+      "Notes": "Two plain soft granola bars, 56 g total; 124 kcal per 28 g bar.",
+      "KcalPerItem": 248.0
+    },
+    "GEAR_GreenTeaCup": {
+      "Source": "HealthCanada",
+      "Notes": "Unsweetened brewed tea, 250 mL.",
+      "KcalPerItem": 3.0
+    },
+    "GEAR_HomeMadeSoup": {
+      "KcalPer100g": 50.0,
+      "Source": "Estimate",
+      "Notes": "Prepared meat and vegetable soup proxy."
+    },
+    "GEAR_KetchupChips": {
+      "Source": "Estimate",
+      "Notes": "Potato chips, assumed 50 g edible bag at 530 kcal/100 g.",
+      "KcalPerItem": 265.0
+    },
+    "GEAR_MapleSyrup": {
+      "Source": "HealthCanada",
+      "Notes": "Assumed 200 g edible syrup; 55 kcal per 20 g.",
+      "KcalPerItem": 550.0
+    },
+    "GEAR_MRE": {
+      "Source": "Estimate",
+      "Notes": "One complete military ration meal; representative 1200-1300 kcal meal, not a single entree pouch.",
+      "KcalPerItem": 1250.0
+    },
+    "GEAR_PeanutButter": {
+      "Source": "HealthCanada",
+      "Notes": "Assumed 200 g edible contents; smooth peanut butter, 191 kcal per 32 g. Packaging excluded.",
+      "KcalPerItem": 1194.0
+    },
+    "GEAR_Pickles": {
+      "Source": "Estimate",
+      "Notes": "Unsweetened dill pickles, assumed 300 g edible contents at 12 kcal/100 g.",
+      "KcalPerItem": 36.0
+    },
+    "GEAR_PinnacleCanPeaches": {
+      "Source": "Estimate",
+      "Notes": "Peaches in light syrup, assumed 400 g edible can at 54 kcal/100 g.",
+      "KcalPerItem": 216.0
+    },
+    "GEAR_PotatoCooked": {
+      "KcalPer100g": 93.0,
+      "Source": "USDA",
+      "Notes": "Baked potato, flesh and skin, no added fat."
+    },
+    "GEAR_PumpkinPie": {
+      "Source": "Estimate",
+      "Notes": "Whole pumpkin pie, assumed 1000 g edible pie at 240 kcal/100 g.",
+      "KcalPerItem": 2400.0
+    },
+    "GEAR_PumpkinPieDarkwalker": {
+      "Source": "Estimate",
+      "Notes": "Event pumpkin pie; same assumed 1000 g edible pumpkin pie.",
+      "KcalPerItem": 2400.0
+    },
+    "GEAR_RawBigBass": {
+      "KcalPer100g": 97.0,
+      "Source": "Estimate",
+      "Notes": "Freshwater bass proxy. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawBigMouthBass_TallTales": {
+      "KcalPer100g": 97.0,
+      "Source": "Estimate",
+      "Notes": "Freshwater bass proxy. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawBurbot": {
+      "KcalPer100g": 90.0,
+      "Source": "USDA",
+      "Notes": "Burbot. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawCohoSalmon": {
+      "KcalPer100g": 146.0,
+      "Source": "USDA",
+      "Notes": "Wild coho salmon; raw/cooked records use different samples. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawGoldeye": {
+      "KcalPer100g": 120.0,
+      "Source": "Estimate",
+      "Notes": "Oily freshwater fish proxy; no direct goldeye match. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawLakeWhiteFish": {
+      "KcalPer100g": 134.0,
+      "Source": "USDA",
+      "Notes": "Whitefish. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawMeatBear": {
+      "KcalPer100g": 163.0,
+      "Source": "RawGame",
+      "Notes": "Black bear; actual fat varies substantially by season and cut."
+    },
+    "GEAR_RawMeatCougar": {
+      "KcalPer100g": 120.0,
+      "Source": "Estimate",
+      "Notes": "Raw lean wild meat proxy; no direct cougar record."
+    },
+    "GEAR_RawMeatDeer": {
+      "KcalPer100g": 120.0,
+      "Source": "USDA",
+      "Notes": "Raw deer venison, USDA SR Legacy."
+    },
+    "GEAR_RawMeatMoose": {
+      "KcalPer100g": 102.0,
+      "Source": "USDA",
+      "Notes": "Raw moose, USDA SR Legacy."
+    },
+    "GEAR_RawMeatPtarmigan": {
+      "KcalPer100g": 110.0,
+      "Source": "Estimate",
+      "Notes": "Raw lean game bird proxy."
+    },
+    "GEAR_RawMeatRabbit": {
+      "KcalPer100g": 114.0,
+      "Source": "RawGame",
+      "Notes": "Raw rabbit, Alaska game comparison."
+    },
+    "GEAR_RawMeatWolf": {
+      "KcalPer100g": 120.0,
+      "Source": "Estimate",
+      "Notes": "Raw lean wild meat proxy; no direct wolf record."
+    },
+    "GEAR_RawRainbowTrout": {
+      "KcalPer100g": 119.0,
+      "Source": "USDA",
+      "Notes": "Wild raw trout and representative cooked rainbow trout. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawRedIrishLord": {
+      "KcalPer100g": 90.0,
+      "Source": "Estimate",
+      "Notes": "Lean sculpin fish proxy; no direct red Irish lord match. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawRockfish": {
+      "KcalPer100g": 94.0,
+      "Source": "USDA",
+      "Notes": "Pacific rockfish. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_RawSmallMouthBass": {
+      "KcalPer100g": 97.0,
+      "Source": "USDA",
+      "Notes": "Freshwater bass. Density is per 100 g edible flesh; game fish mass is treated as edible mass. Cleaning/bone yield is not simulated."
+    },
+    "GEAR_ReishiTea": {
+      "Source": "HealthCanada",
+      "Notes": "Unsweetened herbal infusion, 250 mL proxy; mushroom solids not eaten.",
+      "KcalPerItem": 3.0
+    },
+    "GEAR_RoseHipTea": {
+      "Source": "HealthCanada",
+      "Notes": "Unsweetened herbal infusion, 250 mL proxy; rosehip solids not eaten.",
+      "KcalPerItem": 3.0
+    },
+    "GEAR_Soda": {
+      "Source": "HealthCanada",
+      "Notes": "Assumed 355 mL cola can; 110 kcal per 250 mL.",
+      "KcalPerItem": 156.0
+    },
+    "GEAR_SodaEnergy": {
+      "Source": "Estimate",
+      "Notes": "Assumed 355 mL sugared energy drink; representative label.",
+      "KcalPerItem": 160.0
+    },
+    "GEAR_SodaGrape": {
+      "Source": "Estimate",
+      "Notes": "Assumed 355 mL sugared grape soda; representative label.",
+      "KcalPerItem": 170.0
+    },
+    "GEAR_SodaOrange": {
+      "Source": "Estimate",
+      "Notes": "Assumed 355 mL sugared orange soda; representative label.",
+      "KcalPerItem": 170.0
+    },
+    "GEAR_TomatoSoupCan": {
+      "Source": "Estimate",
+      "Notes": "Ready-to-eat tomato soup, assumed 300 g edible contents at 45 kcal/100 g; not condensed soup.",
+      "KcalPerItem": 135.0
+    }
+  }
+}

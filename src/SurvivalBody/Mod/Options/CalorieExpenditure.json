@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "StartingBodyMassKg": 75.0,
+  "ColdThermogenesis": {
+    "MaximumExtraKcalPerHourAt75Kg": 300,
+    "FullColdDeficitCelsius": 30,
+    "ExposureOnsetFraction": 0.25
+  },
+  "Towing": {
+    "ResistanceCoefficient": 0.20,
+    "MuscleEfficiency": 0.25
+  },
+  "AdiposeComposition": {
+    "LipidPercent": 87.0,
+    "WaterPercent": 13.0,
+    "LipidKcalPerGram": 9.4
+  },
+  "Sources": {
+    "Definition": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11336313/",
+    "WeightChangeLimitations": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3810417/",
+    "AdiposeComposition": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744/",
+    "Inactivity": "https://pacompendium.com/inactivity/",
+    "Walking": "https://pacompendium.com/walking/",
+    "Running": "https://pacompendium.com/running/",
+    "HomeRepair": "https://pacompendium.com/home-repair/",
+    "HomeActivities": "https://pacompendium.com/home-activities/",
+    "Sports": "https://pacompendium.com/sports/"
+  },
+  "Activities": {
+    "Sleeping": { "Met": 1.0, "Source": "Inactivity", "Notes": "2024 Compendium 07030, sleeping. Gross kcal/h = MET * BodyMassKg, including resting metabolism." },
+    "Standing": { "Met": 1.3, "Source": "Inactivity", "Notes": "07040, standing quietly. Also used by native pass-time/fishing/light tasks that share the standing category." },
+    "Walking": { "Met": 3.8, "Source": "Walking", "Notes": "17190, moderate level walking at 2.8-3.4 mph. Representative pace, not a terrain/load measurement." },
+    "Sprinting": { "Met": 8.5, "Source": "Running", "Notes": "12030, running at 5.0-5.2 mph. Proxy for the game's sprint, not maximal athletic sprinting." },
+    "BreakingDown": { "Met": 6.0, "Source": "HomeRepair", "Notes": "06070, sawing hardwood/manual carpentry. Proxy across the game's breakdown tasks." },
+    "BuildingSnowShelter": { "Met": 6.0, "Source": "HomeRepair", "Notes": "06050/06128, outdoor carpentry/vigorous home repair. Shelter construction proxy, not a measured snow-shelter task." },
+    "RepairingSnowShelter": { "Met": 4.5, "Source": "HomeRepair", "Notes": "06127, moderate home repair; proxy for shelter repair." },
+    "DismantlingSnowShelter": { "Met": 4.5, "Source": "HomeRepair", "Notes": "06127, moderate home repair; proxy for dismantling a shelter." },
+    "HarvestingCarcass": { "Met": 3.0, "Source": "HomeActivities", "Notes": "05044, butchering small animals. Conservative shared rate: native category does not distinguish carcass size here; vigorous large-animal butchering can be 6 MET." },
+    "Climbing": { "Met": 8.0, "Source": "Sports", "Notes": "15533, rock/mountain climbing. Proxy for the game's rope climbing, not a measured ascent speed." }
+  }
+}
