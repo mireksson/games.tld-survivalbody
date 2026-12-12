@@ -108,7 +108,8 @@ and optional download caches.
 ## Binary releases and source archives
 
 Keep compiled output out of source control. Publish a GitHub Release ZIP containing
-`SurvivalBody.dll`, `LICENSE`, and `THIRD_PARTY_NOTICES.md`; players obtain the
+`SurvivalBody.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, and the gameplay screenshot
+`survivalbody-gameplay-hud.png`; players obtain the
 external dependencies separately using the links above. The default JSON tables
 are embedded in the mod and exported automatically.
 

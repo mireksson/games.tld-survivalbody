@@ -39,6 +39,7 @@ zeobviouslyfakeacc, whose source code served as the reference implementation.
 
 Download **SurvivalBody-0.9.261212.zip** from [GitHub Releases](https://github.com/mireksson/games.tld-survivalbody/releases).
 Use the binary ZIP under **Assets**; GitHub's source archives are for developers.
+The ZIP includes the mod DLL, license notices, and the gameplay screenshot shown above.
 
 Tested with **Windows x64, The Long Dark 2.61, MelonLoader 0.7.2,
 ModSettings 2.2.6 and ModData 1.6.5**.
