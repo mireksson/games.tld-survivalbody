@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 internal static class TemperatureReadout
 {

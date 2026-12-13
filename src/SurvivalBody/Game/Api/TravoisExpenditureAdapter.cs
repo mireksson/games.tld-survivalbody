@@ -14,6 +14,17 @@ internal static class TravoisExpenditureAdapter
     internal static float CurrentExtraRate { get; private set; }
     internal static double CurrentLoadKg { get; private set; }
 
+    // Activity classification must work even when realistic expenditure is disabled,
+    // and before the first distance sample produces a towing calorie rate.
+    internal static bool IsTowing
+    {
+        get
+        {
+            var system = BigCarrySystem.Instance;
+            return system && system.CarriedItem?.TryCast<TravoisBigCarryItem>() != null;
+        }
+    }
+
     internal static void Reset()
     {
         previousItem = null;

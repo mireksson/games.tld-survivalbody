@@ -19,6 +19,9 @@ internal static class GameHookMap
         new(typeof(ExperienceModeManager), nameof(ExperienceModeManager.GetCalorieBurnScale)),
         new(typeof(GearItem), nameof(GearItem.Awake)),
         new(typeof(GearItem), nameof(GearItem.Clone)),
+        // Required even with FoodItem.Serialize below: native direct-field saves
+        // bypass that hook. Removing this causes repeated calorie conversion.
+        new(typeof(GearItem), nameof(GearItem.Serialize)),
         new(typeof(GearItem), nameof(GearItem.Deserialize)),
         new(typeof(GearItem), nameof(GearItem.MaybeRollRandomWeightAndCalories)),
         new(typeof(FoodItem), nameof(FoodItem.Serialize)),
@@ -28,6 +31,10 @@ internal static class GameHookMap
         new(typeof(Hunger), nameof(Hunger.AddReserveCaloriesOverTime)),
         new(typeof(Hunger), nameof(Hunger.AddReserveCalories)),
         new(typeof(CookingPotItem), nameof(CookingPotItem.SetCookedGearProperties)),
+#if DEBUG
+        new(typeof(Cookable), nameof(Cookable.GetCookTimeMinutesForCaloriesRemaining)),
+        new(typeof(CookingPotItem), nameof(CookingPotItem.StartCooking)),
+#endif
         // Vanilla Well Fed is left unpatched.
         // new(typeof(WellFed), nameof(WellFed.Update)),
         new(typeof(SaveGameSystem), nameof(SaveGameSystem.RestoreGlobalData)),

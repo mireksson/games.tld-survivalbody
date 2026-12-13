@@ -13,8 +13,6 @@ promise that every newer or older version is compatible.
 | --- | --- | --- | --- |
 | The Long Dark, Windows x64 | 2.61, build 191146 | Your installed game, e.g. [Steam](https://store.steampowered.com/app/305620/The_Long_Dark/) | Playing; generating game bindings for compilation |
 | MelonLoader, Windows x64 | 0.7.2 | [Release](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.2), asset `MelonLoader.0.7.2.x64.zip`; alternatively use the [installer](https://github.com/LavaGang/MelonLoader.Installer/releases) and select 0.7.2 | Loading the mod; four build assemblies |
-| ModSettings | 2.2.6 | [Release](https://github.com/DigitalzombieTLD/ModSettings/releases/tag/v2.2.6), asset `ModSettings.dll` | Settings menu; compilation |
-| ModData | 1.6.5 | [Release](https://github.com/monsieurmeh/ModData/releases/tag/v1.6.5), asset `ModData.dll` | Per-save simulation state; compilation |
 | .NET Desktop Runtime, Windows x64 | 6.0.36 | [.NET 6 downloads](https://dotnet.microsoft.com/en-us/download/dotnet/6.0), Desktop Runtime x64 installer | Running the tested loader setup |
 | .NET SDK | 10.0.109 used locally | [.NET SDK downloads](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), Windows x64 SDK | Building only |
 
@@ -32,18 +30,50 @@ here for compatibility with the tested loader setup.
    manual installation, extract the complete x64 loader ZIP into the game directory.
 3. Launch the game once and let MelonLoader finish its initial setup and IL2CPP
    binding generation, then close the game.
-4. Put `ModSettings.dll` 2.2.6 and `ModData.dll` 1.6.5 in `<game>/Mods/`.
-5. Download the SurvivalBody binary release and place `SurvivalBody.dll` in
+4. Download the SurvivalBody binary release and place `SurvivalBody.dll` in
    `<game>/Mods/`. Keep its accompanying license notices with the installation.
-6. Launch the game and confirm all three mods appear in
-   `<game>/MelonLoader/Latest.log`. Open **Options > Mod Settings > SurvivalBody**.
+5. Launch the game and confirm SurvivalBody appears in
+   `<game>/MelonLoader/Latest.log`. Open **Options > SurvivalBody**.
 
 No SDK or `.external/` directory is required to play a binary release. SurvivalBody
 exports its JSON defaults into `<game>/Mods/SurvivalBody/` on first launch.
 
+## Integrated settings and save support
+
+SurvivalBody 0.9.261214 includes MIT-licensed ModSettings 2.2.6 and ModData 1.6.5 code.
+Separate `ModSettings.dll` and `ModData.dll` files are not required for compilation
+or gameplay. They may remain installed for other mods. Source revisions and
+licenses are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Settings use **Options > SurvivalBody** and retain `<game>/Mods/SurvivalBody.json`.
+Per-save data is stored in `<game>/Mods/SurvivalBody/Saves/<slot>.moddata`.
+When no private save exists, the SurvivalBody entry is imported from the previous
+`<game>/Mods/ModData/<slot>.moddata` archive. Other mods' entries are not imported,
+and the shared archive is left unchanged.
+
+Previously published 0.9.261212 packages still require the two dependency DLLs;
+SurvivalBody 0.9.261214 embeds their adapted source instead.
+
+### Upgrading from the external dependencies
+
+These steps apply when upgrading to **0.9.261214** from **0.9.261212**.
+
+1. Close the game and replace `<game>/Mods/SurvivalBody.dll` with the new build.
+2. Remove `<game>/Mods/ModSettings.dll` and `<game>/Mods/ModData.dll` only if no
+   other installed mod requires them. SurvivalBody no longer loads either assembly.
+3. Keep `<game>/Mods/SurvivalBody.json`, the simulation JSON files, and the old
+   `<game>/Mods/ModData/` save archives. Existing settings remain in use; legacy
+   SurvivalBody save data is imported when each slot is loaded.
+4. Open **Options > SurvivalBody** to configure the mod. Other mods can continue
+   using their standalone settings and save dependencies.
+
+For developers, remove the two dependency DLLs from `.external/` as well. The
+project explicitly excludes them from compilation; the required reference set
+is now **146 DLLs** (142 generated game bindings and four loader assemblies).
+
 ## Building from a fresh checkout
 
-First complete the game/loader/dependency installation above and install the .NET
+First complete the game/loader installation above and install the .NET
 SDK. With the game closed, create `.external/` at the repository root and copy:
 
 | Installed source | Repository destination | Files |
@@ -53,8 +83,6 @@ SDK. With the game closed, create `.external/` at the repository root and copy:
 | `<game>/MelonLoader/net6/0Harmony.dll` | `.external/0Harmony.dll` | 1 |
 | `<game>/MelonLoader/net6/Il2CppInterop.Common.dll` | `.external/Il2CppInterop.Common.dll` | 1 |
 | `<game>/MelonLoader/net6/Il2CppInterop.Runtime.dll` | `.external/Il2CppInterop.Runtime.dll` | 1 |
-| `<game>/Mods/ModSettings.dll` | `.external/ModSettings.dll` | 1 |
-| `<game>/Mods/ModData.dll` | `.external/ModData.dll` | 1 |
 
 Use the **generated** `Il2CppAssemblies` DLLs, not raw native game binaries or
 an unrelated game's Unity assemblies. Harmony and Il2CppInterop come from the
@@ -71,9 +99,6 @@ Get-ChildItem -LiteralPath (Join-Path $gameDir 'MelonLoader/Il2CppAssemblies') -
     Copy-Item -Destination $externalDir
 foreach ($name in @('MelonLoader.dll', '0Harmony.dll', 'Il2CppInterop.Common.dll', 'Il2CppInterop.Runtime.dll')) {
     Copy-Item -LiteralPath (Join-Path $gameDir "MelonLoader/net6/$name") -Destination $externalDir
-}
-foreach ($name in @('ModSettings.dll', 'ModData.dll')) {
-    Copy-Item -LiteralPath (Join-Path $gameDir "Mods/$name") -Destination $externalDir
 }
 dotnet build ./SurvivalBody.sln -c Release
 ```
@@ -97,8 +122,6 @@ inputs. The existing local cache contains the following optional downloads:
 | `MelonLoader/MelonLoader.0.7.2.x64.zip` | MelonLoader release linked above; full installation package |
 | `MelonLoader/MelonLoader.Installer.exe` | MelonLoader installer; alternative to manual extraction |
 | `Runtime/windowsdesktop-runtime-6.0.36-win-x64.exe` | Microsoft .NET 6 Desktop Runtime installer |
-| `Mods/ModSettings.dll` | Cached download; compilation uses the copy directly in `.external/` |
-| `Mods/ModData.dll` | Cached download; compilation uses the copy directly in `.external/` |
 
 Downloading or caching an installer does not install its runtime. Run installers
 normally on the development or gaming machine. Installed game/runtime files remain
@@ -109,8 +132,9 @@ and optional download caches.
 
 Keep compiled output out of source control. Publish a GitHub Release ZIP containing
 `SurvivalBody.dll`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, and the gameplay screenshot
-`survivalbody-gameplay-hud.png`; players obtain the
-external dependencies separately using the links above. The default JSON tables
+`survivalbody-gameplay-hud.png`; players install MelonLoader and its runtime
+separately using the links above. Do not bundle standalone ModSettings or ModData
+DLLs: their adapted source is compiled into `SurvivalBody.dll`. The default JSON tables
 are embedded in the mod and exported automatically.
 
 Use a Git source archive for source distribution. Do not ZIP the entire working
@@ -120,7 +144,7 @@ No external game, loader, dependency or runtime binaries belong in source releas
 ## Complete build-reference inventory
 
 Every filename below is relative to `.external/`. A fresh source checkout is
-expected to lack these binaries. The six framework/mod DLLs are:
+expected to lack these binaries. The four loader framework DLLs are:
 
 | File | Tested assembly version | Obtain from |
 | --- | --- | --- |
@@ -128,8 +152,6 @@ expected to lack these binaries. The six framework/mod DLLs are:
 | `0Harmony.dll` | 2.10.2.0 | Installed MelonLoader `net6/` |
 | `Il2CppInterop.Common.dll` | 1.5.1.0 | Installed MelonLoader `net6/` |
 | `Il2CppInterop.Runtime.dll` | 1.5.1.0 | Installed MelonLoader `net6/` |
-| `ModSettings.dll` | 2.2.6.0 | ModSettings release |
-| `ModData.dll` | 1.6.5.0 | ModData release |
 
 The remaining 142 DLLs all come from `<game>/MelonLoader/Il2CppAssemblies/`:
 

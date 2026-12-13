@@ -1,5 +1,6 @@
 using Il2Cpp;
 using SurvivalBody.Mod;
+using SurvivalBody.Mod.Options;
 
 namespace SurvivalBody.Game.Api;
 
@@ -13,6 +14,7 @@ internal static class FullnessAdapter
     {
         mealLimit = null;
         finishedNormalMeal = false;
+        BodyEnergyAdapter.EndFoodConsumption();
     }
 
     internal static void BeginMeal()
@@ -21,12 +23,17 @@ internal static class FullnessAdapter
         if (hunger.m_CurrentReserveCalories < FullnessRules.SecondHelpingResetCalories)
             finishedNormalMeal = false;
         mealLimit = FullnessRules.MealLimit(hunger.m_CurrentReserveCalories, finishedNormalMeal);
-        hunger.m_MaxReserveCalories = mealLimit.Value;
+        hunger.m_MaxReserveCalories = FullnessRules.NativeMealCapacity(hunger.m_CurrentReserveCalories,
+            mealLimit.Value, ModOptions.Current.OvereatingFullnessFactor);
         DebugHelper.Log($"Fullness meal: start={hunger.m_CurrentReserveCalories:F3}, target={mealLimit:F3} kcal.");
     }
 
-    internal static void RestoreCapacity() =>
-        GameManager.GetHungerComponent().m_MaxReserveCalories = FullnessRules.HardLimit;
+    internal static void RestoreCapacity()
+    {
+        var hunger = GameManager.GetHungerComponent();
+        hunger.m_MaxReserveCalories = ModOptions.Current.OvereatingFullnessFactor == 0
+            ? float.MaxValue : FullnessRules.HardLimit;
+    }
 
     internal static void EndMeal()
     {
@@ -36,11 +43,13 @@ internal static class FullnessAdapter
             HungerRules.MaximumHungerCalories - FullnessRules.SecondHelpingTolerance;
         mealLimit = null;
         RestoreCapacity();
+        BodyEnergyAdapter.EndFoodConsumption();
     }
 
     internal static void BeginNativeUpdate(Hunger hunger)
     {
         if (mealLimit.HasValue && hunger.IsEatingInProgress())
-            hunger.m_MaxReserveCalories = mealLimit.Value;
+            hunger.m_MaxReserveCalories = FullnessRules.NativeMealCapacity(hunger.m_CurrentReserveCalories,
+                mealLimit.Value, ModOptions.Current.OvereatingFullnessFactor);
     }
 }

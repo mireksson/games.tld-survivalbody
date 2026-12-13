@@ -2,7 +2,7 @@ using Il2Cpp;
 using SurvivalBody.Mod.Options;
 using UnityEngine;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Settings;
 
 // ModSettings exposes visibility, but no per-field interactability API.
 // Keep the NGUI mapping here; disabled settings remain visible with their saved values.
@@ -20,7 +20,7 @@ internal static class ThermoregulationSettingsView
         foreach (var slider in Resources.FindObjectsOfTypeAll<ConsoleSlider>())
         {
             if (slider.name is not ("Custom Setting (Walking warmth multiplier)"
-                or "Custom Setting (Running warmth multiplier)")) continue;
+                or "Custom Setting (Effort warmth multiplier)")) continue;
             if (!Sliders.Any(view => view.Slider == slider)) Sliders.Add(new(slider));
         }
         foreach (var view in Sliders) view.SetEnabled(options.BodyThermoregulation);

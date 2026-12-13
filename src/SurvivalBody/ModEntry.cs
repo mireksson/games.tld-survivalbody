@@ -1,11 +1,11 @@
 using MelonLoader;
 using SurvivalBody.Game;
-using SurvivalBody.Game.UI;
+using SurvivalBody.Game.UI.Gameplay;
+using SurvivalBody.Game.UI.Settings;
 using SurvivalBody.Mod;
 using SurvivalBody.Mod.Options;
 using SurvivalBody.Mod.Patches;
 
-[assembly: MelonInfo(typeof(SurvivalBody.ModEntry), "SurvivalBody", "0.9.261212", "Mirek Marcinkowski (mireksson)")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 [assembly: HarmonyDontPatchAll]
 
@@ -16,6 +16,8 @@ internal sealed class ModEntry : MelonMod
     public override void OnInitializeMelon()
     {
         LoggerInstance.Msg("Initializing SurvivalBody hunger simulation and game integration.");
+        Game.Persistence.PersistenceIntegration.Install(HarmonyInstance);
+        Game.UI.Settings.SettingsIntegration.Install(HarmonyInstance);
         FoodCalorieConfiguration.Initialize(LoggerInstance);
         CalorieExpenditureConfiguration.Initialize(LoggerInstance);
         ModOptions.Initialize();
@@ -35,6 +37,13 @@ internal sealed class ModEntry : MelonMod
     }
 
     public override void OnUpdate() => ThermoregulationSettingsView.Refresh();
+
+    public override void OnLateInitializeMelon() => Game.Persistence.PersistenceIntegration.LoadProfile();
+
+    public override void OnApplicationQuit() => Game.Persistence.PersistenceIntegration.SaveProfile();
+
+    public override void OnSceneWasInitialized(int buildIndex, string sceneName)
+        => Game.UI.Settings.SettingsIntegration.OnSceneInitialized(sceneName);
 
     public override void OnSceneWasLoaded(int buildIndex, string sceneName)
     {

@@ -5,7 +5,7 @@ using SurvivalBody.Mod;
 using SurvivalBody.Mod.Options;
 using UnityEngine;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 // All NGUI hierarchy assumptions are isolated here. The template and child paths come from
 // SurvivalBody.Reference/Patches/UIPanelPatches.cs, not from a new UI framework.

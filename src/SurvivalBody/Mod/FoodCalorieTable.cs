@@ -57,4 +57,22 @@ public sealed class FoodCalorieTable
         return double.IsFinite(result) && result <= float.MaxValue ? (float)result
             : throw new ArgumentOutOfRangeException(nameof(newTotal));
     }
+
+    // Legacy bug multiplied full portions by the conversion ratio on every reload.
+    // Restrict recovery to large, near-exact powers; otherwise preserve the portion.
+    public static bool TryRepairRepeatedConversion(float remaining, float nativeTotal,
+        float conversionRatio, out float repaired)
+    {
+        repaired = remaining;
+        if (!float.IsFinite(remaining) || !float.IsFinite(nativeTotal) || nativeTotal <= 0
+            || !float.IsFinite(conversionRatio) || conversionRatio <= 1.01f) return false;
+        var inflation = (double)remaining / nativeTotal;
+        if (inflation < 8) return false;
+        var exponent = Math.Round(Math.Log(inflation) / Math.Log(conversionRatio));
+        if (exponent < 2 || exponent > 64) return false;
+        var expected = Math.Pow(conversionRatio, exponent);
+        if (!double.IsFinite(expected) || Math.Abs(inflation / expected - 1) > 0.00001) return false;
+        repaired = nativeTotal;
+        return true;
+    }
 }

@@ -2,14 +2,14 @@
 
 *Simplified body energy and warmth simulation*
 
-Version **0.9.261212** · 12 December 2026
+Version **0.9.261214** · 14 December 2026
 
 Author and maintainer: **Mirek Marcinkowski (mireksson)**. SurvivalBody's original contributions are
 copyright © 2026 Mirek Marcinkowski; inherited code retains its original attribution.
 See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and the
 [contribution policy](CONTRIBUTING.md).
 
-This first release has not yet been fully tested or tuned for extended gameplay.
+This early version has not yet been fully tested or tuned for extended gameplay.
 Future versions will likely include balance, performance and simulation adjustments
 as longer playthroughs reveal where they are needed.
 
@@ -27,34 +27,45 @@ in the cold. Activity also generates warmth that builds and fades over time, wit
 retention influenced by clothing insulation and its condition, including wetness.
 
 The aim is believable survival gameplay, with deliberate physiological simplifications:
-food energy immediately changes the body deposit and modeled tissue weight, while
+condition-adjusted food energy immediately changes the body deposit and modeled tissue weight, while
 fullness falls with energy expenditure. Digestion, appetite and tissue turnover are
 not modeled separately. SurvivalBody was inspired by
 [Hunger Revamped](https://github.com/zeobviouslyfakeacc/HungerRevamped) by
 zeobviouslyfakeacc, whose source code served as the reference implementation.
 
-![SurvivalBody gameplay HUD showing body weight change, temperatures and body warmth](Images/survivalbody-gameplay-hud.png)
+![SurvivalBody outside Quonset with body weight change, temperature readings and the orange fullness overlay visible on the gameplay HUD](Images/survivalbody-gameplay-hud.png)
+
+*Captured in-game outside Quonset: body weight change +0.7 kg, air temperature −15.2°C, windchill −6.6°C, body warmth modifier +0.8°C and feels like 13.6°C.*
 
 ## Download and installation
 
-Download **SurvivalBody-0.9.261212.zip** from [GitHub Releases](https://github.com/mireksson/games.tld-survivalbody/releases).
-Use the binary ZIP under **Assets**; GitHub's source archives are for developers.
-The ZIP includes the mod DLL, license notices, and the gameplay screenshot shown above.
+**Latest version: 0.9.261214** — [Download ZIP](https://github.com/mireksson/games.tld-survivalbody/releases/download/v0.9.261214/SurvivalBody-0.9.261214.zip)
 
-Tested with **Windows x64, The Long Dark 2.61, MelonLoader 0.7.2,
-ModSettings 2.2.6 and ModData 1.6.5**.
+For older versions, release notes and version-specific requirements, see the
+[release downloads table](#version-history) below.
 
-1. Install MelonLoader and the two required mods using the
+Each binary ZIP includes `SurvivalBody.dll`, license notices and the gameplay
+screenshot. GitHub's automatic source archives are for developers.
+
+Settings and save support are embedded in `SurvivalBody.dll`. Separate
+`ModSettings.dll` and `ModData.dll` files are not required. When upgrading from
+0.9.261212, follow the [upgrade instructions](DEPENDENCIES.md#upgrading-from-the-external-dependencies).
+Keep shared dependency DLLs installed if other mods need them.
+
+Tested with **Windows x64, The Long Dark 2.61 and MelonLoader 0.7.2**.
+
+1. Install MelonLoader using the
    [dependency downloads and installation guide](DEPENDENCIES.md#playing-the-mod).
 2. With the game closed, extract the release ZIP and copy `SurvivalBody.dll` into
    `<game>/Mods/`. Keep `LICENSE` and `THIRD_PARTY_NOTICES.md` with the installation.
-3. Launch the game and open **Options > Mod Settings > SurvivalBody**.
+3. Launch the game and open **Options > SurvivalBody**.
 
 The JSON configuration files are created automatically on first launch.
 Players do not need the source code, a .NET SDK, or the `.external` build folder.
 
 ## Contents
 
+- [Version history](#version-history)
 - [Body reserves and hunger](#body-reserves-and-hunger)
 - [Body weight](#body-weight)
 - [Activity calorie expenditure](#activity-calorie-expenditure)
@@ -75,39 +86,139 @@ Each system below states its relationship to the game:
 
 The settings menu is grouped under **BODY & FOOD**, **INFORMATION DISPLAY**,
 **CALORIE EXPENDITURE** and **BODY THERMOREGULATION**. Activity rates are specified
-at 75 kg; the walking/running warmth sliders remain the final two options.
+at 75 kg; the walking/effort warmth sliders remain the final two options.
+
+## Version history
+
+Choose **Download ZIP** to install a version, or **Release page** for its GitHub
+release notes and assets. Installation instructions above apply to the latest
+version; older versions have the requirements listed here.
+
+| Version | Date | Binary download | GitHub release | Requirements |
+| --- | --- | --- | --- | --- |
+| **0.9.261214 · latest** | 14 Dec 2026 | [Download ZIP](https://github.com/mireksson/games.tld-survivalbody/releases/download/v0.9.261214/SurvivalBody-0.9.261214.zip) | [Release page](https://github.com/mireksson/games.tld-survivalbody/releases/tag/v0.9.261214) | TLD 2.61, MelonLoader 0.7.2. Settings and save support included. |
+| 0.9.261212 | 12 Dec 2026 | [Download ZIP](https://github.com/mireksson/games.tld-survivalbody/releases/download/v0.9.261212/SurvivalBody-0.9.261212.zip) | [Release page](https://github.com/mireksson/games.tld-survivalbody/releases/tag/v0.9.261212) | TLD 2.61, MelonLoader 0.7.2, ModSettings 2.2.6 and ModData 1.6.5. |
+
+[Browse all GitHub releases](https://github.com/mireksson/games.tld-survivalbody/releases).
+
+### 0.9.261214 — 14 December 2026
+
+Changes since the first SurvivalBody release, Git tag `v0.9.261212`.
+
+#### Engine changes
+
+- **Overeating fullness/weight ratio:** added a 0–100% setting, default **33%**.
+  The initial version credited all food equally toward fullness. Now only the
+  portion above normal fullness receives the selected credit. Every usable food
+  calorie still enters the body deposit and affects weight independently of this
+  setting; the ratio does not divide calories between fullness and fat.
+  The white/orange meter still represents 2,500 normal plus 1,250 extra fullness
+  units and displays 100–200% across its orange range. At 33%, filling that extra
+  range takes approximately 3,788 food kcal, before allowing for expenditure.
+- **Fullness depletion multiplier:** added **0.75–1.25x**, default **1.00x**.
+  This controls how quickly expenditure makes room for another meal, including
+  during sleep and accelerated tasks. Spending 300 kcal removes 225–375 fullness
+  units across the range, while body reserves always lose exactly 300 kcal.
+- **Food condition at consumption:** usable energy is now multiplied by food
+  condition, with a **10% minimum**. A consumed 1,000-kcal portion at 50% condition
+  credits 500 kcal to reserves. Physical fullness uses the undiscounted food
+  amount, with the overeating ratio applied where appropriate. This rule also
+  applies when Realistic food calories is disabled; it does not rewrite item
+  calorie fields, weight or cooking properties.
+- **Effort warmth:** renamed Running warmth multiplier to **Effort warmth
+  multiplier** and explicitly classified climbing and towing as effort, even when
+  native movement also reports walking. Walking remains 0.25x by default; effort
+  remains 2.00x. These sliders affect warmth, not the activity calorie bill.
+  The old Running setting name is not migrated.
+- **Food save/cooking fix:** both gear-level and food-component serialization
+  now save native calorie units and restore mapped values afterward. Repeated
+  conversion previously inflated fish calories and produced cooking times of
+  hundreds of days. A narrowly matched repair handles recognizable whole-food
+  corruption from that conversion; it does not attempt to reconstruct arbitrary
+  damaged partial portions or undo energy already consumed.
+
+#### Integration and display
+
+- Embedded settings and save support replaces separate ModSettings and ModData
+  DLL requirements. The menu is now **Options > SurvivalBody**. Existing private
+  save state takes precedence; otherwise SurvivalBody's entry can be imported
+  from an older ModData save without changing other mods' entries. See the
+  [upgrade instructions](DEPENDENCIES.md#upgrading-from-the-external-dependencies).
+- Settings descriptions adapt to available screen width, with the scrollbar next
+  to the controls. The ultrawide layout was checked in-game; narrower aspect
+  ratios still need visual testing.
+- Tightened gameplay HUD label/value spacing, aligned temperature icons, and
+  refreshed the main screenshot from the current running game session.
+- Generated MelonLoader metadata now uses the project version, correcting the
+  startup console's former `0.1.0` version display.
+
+Targeted checks cover overeating, interrupted intake, condition-adjusted energy,
+reversible tissue-weight changes and food serialization across 20 reload cycles.
+The cooking fix was reported working in-game. The latest condition-based energy
+rule and balance settings still need broader live and long-play verification.
+
+### 0.9.261212 — 12 December 2026 (initial release)
+
+Established the separate fullness, body-energy and retained-warmth simulations;
+the normal white circle and orange overeating overlay; per-food JSON calories;
+body-mass-scaled activity expenditure; travois work and cold thermogenesis; and
+clothing-dependent warmth retention with per-save persistence.
+
+The **75 kg starting body**, **120,000 kcal starting reserves** and symmetric
+**8,178 kcal/kg fat-and-associated-water conversion** were already present. They
+remain unchanged: every usable calorie gained or spent changes modeled tissue
+weight through the same calculation in opposite directions. These are retained
+features, rather than new additions in 0.9.261214.
 
 ## Body reserves and hunger
 
 **Simulation: overridden**
 
-Eating 800 kcal immediately credits **800 kcal to the body deposit** and **800 units
-to fullness**. Spending 300 kcal removes **300 from each**. Fullness is a parallel
+Eating 800 kcal of 100%-condition food immediately credits **800 kcal to the body deposit**. Below normal
+fullness it also adds **800 fullness units**; only the portion eaten above normal
+fullness receives the configured **Overeating fullness/weight ratio** credit
+(default **33%**). For example, an extra 1,000 kcal adds 1,000 kcal to the deposit
+at 100% condition but only 330 fullness units. A portion that crosses normal
+fullness receives full credit below the boundary and the selected credit above it.
+At the default fullness depletion multiplier of **1.00x**, spending
+300 kcal removes **300 from each**. The multiplier adjusts fullness depletion only:
+at **1.25x**, the same expenditure removes **375 fullness units**, while reserves
+still lose **300 kcal**. At **0.75x**, fullness falls by **225 units**.
+Fullness is a parallel
 indicator, not a second energy store: weight uses the deposit only. Fullness stops
 at zero; activity continues drawing from the deposit. There is no timed fullness
 drain and no delayed transfer between pools. Starvation damage begins only when
 expenditure cannot be funded by the body deposit, even if the stomach feels full.
 
-Normal fullness is **2,500 kcal**, shown as a **full white hunger circle**.
+Normal fullness is **2,500 satisfaction units**, reached by eating 2,500 kcal from
+empty without expenditure, and shown as a **full white hunger circle**.
 A meal begun below normal fullness stops there. Choose Eat again to take a second
-helping up to **3,750 kcal** (50% extra). An orange ring fills over the same circle:
-2,500 kcal is 0% orange, 3,125 kcal is 50%, and 3,750 kcal is 100%.
+helping with up to approximately **3,788 additional food kcal** at the default 33%
+ratio (ignoring expenditure during the meal). Those extra calories add at most 1,250 satisfaction units, keeping
+the fullness cap at **3,750 units**. An orange ring fills over the same circle:
+2,500 fullness units is 0% orange, 3,125 is 50%, and 3,750 is 100%.
 Text readouts show **Fullness** from 0% to 200%: 100% is normal capacity
-(2,500 kcal), 150% is half of the extra capacity (3,125 kcal), and 200% is
-the overeating cap (3,750 kcal).
+(2,500 units), 150% is half of the extra satisfaction band (3,125 units), and 200% is
+the overeating cap (3,750 units). At 33%, filling the whole meter from empty takes
+approximately 6,288 food kcal. At 50%, the extra allowance is 2,500 food kcal;
+at 100%, it is 1,250. At 0%, overeating adds no fullness and has no fullness-based
+intake limit. Normal first helpings still stop at 2,500 units in every case.
 The white circle stays full beneath it. The **green +** indicates normal fullness
-reached, including during overeating; a 5 kcal tolerance handles rounding.
+reached, including during overeating; a 5-unit tolerance handles rounding.
 After reaching normal fullness, the second-helping opportunity remains available
-until the meter drops below 2,400 kcal.
+until the meter drops below 2,400 satisfaction units.
 
 The game supplies food portions, food effects, thirst, activity and simulated time.
 Its normal activity debit is suppressed during native calorie-reserve updates; SurvivalBody applies
-one shared expenditure calculation to fullness and energy. Interrupted meals credit
+one expenditure calculation to energy and uses its value, scaled by the fullness
+depletion multiplier, to reduce fullness. Interrupted meals credit
 only the portion actually consumed. Sleep and accelerated tasks use the same path.
 
 | Setting | Default | Effect |
 | --- | ---: | --- |
 | Starting body reserves (kcal) | 120000 | Initial reserves for new survival games. Accepts finite, non-negative numbers. Existing saves retain their reserves. |
+| Overeating fullness/weight ratio | 33% | Range 0–100%, step 1%. Controls fullness credit only above normal fullness. Condition-adjusted energy and fat-plus-water weight gain are independent of this ratio. Saved as a global menu setting; existing fullness is not rescaled. |
+| Fullness depletion multiplier | 1.00x | Range 0.75–1.25x, step 0.05. Higher values create room to eat sooner; lower values keep the player full longer. Changes fullness only, including during sleep and accelerated tasks. Saved through the integrated settings system; the default preserves existing behavior. |
 
 Reserves have no gameplay storage ceiling and use double precision. This is a simplified
 energy-buffer model, not a fat/carbohydrate/protein digestion simulation.
@@ -125,6 +236,13 @@ The default tissue composition is 87% lipid at 9.4 kcal/g and 13% associated wat
 one kilogram contains 870 g lipid storing 8,178 kcal, plus 130 g water storing no energy.
 Fullness contributes no additional energy or weight. The starting
 reference and composition are saved per survival game.
+
+The conversion is symmetric: crediting 1,000 usable kcal adds approximately **122.3 g of
+tissue** (106.4 g fat plus 15.9 g associated water); spending 1,000 kcal removes
+the same amounts. This uses usable energy after the food-condition factor, during
+normal eating and overeating alike; reduced overeating fullness credit does not
+further reduce energy. Water contributes weight but no energy. These are
+the default composition values; each save retains its recorded composition.
 
 This associated water affects modeled weight only. Thirst and drinking-water inventory
 remain native. Hydration changes, glycogen, lean tissue and gut contents are not simulated.
@@ -215,10 +333,10 @@ the cap, temperature mapping and curve are gameplay calibration. The game suppli
 neither measured skin temperature nor core body temperature, so this is a cold-stress proxy.
 
 With Body Thermoregulation enabled, this heat has its own retained, saved channel and
-contributes to Body Warmth Modifier. Walking/running warmth sliders do not amplify it.
+contributes to Body Warmth Modifier. Walking/effort warmth sliders do not amplify it.
 With Body Thermoregulation off, the calorie cost still applies but custom retained
 warmth is disabled. Switching Cold thermogenesis off clears its cost and retained heat.
-Native cold burden is already saved by the game; retained cold heat is saved by ModData.
+Native cold burden is already saved by the game; retained cold heat is saved by the integrated persistence system.
 
 ## Travois expenditure
 
@@ -261,11 +379,33 @@ Partial portions keep their physical remaining amount. Unknown/modded foods keep
 values. The 112 definitions cover the installed TLD 2.61 Survival/TFTFT food-prefab audit;
 fictional servings, recipes and uncertain meats include estimates in their notes.
 
+Usable energy is credited at consumption using
+`portion kcal × max(0.10, condition / 100)`, capped at 100% credit.
+For a 1,000-kcal portion, 100% condition gives 1,000 kcal, 50% gives 500 kcal,
+and 0–10% gives 100 kcal. This deliberate gameplay rule also applies when
+Realistic food calories is disabled; that switch selects the underlying food values.
+Condition is captured when consumption begins. Interrupted meals credit only
+the portion actually eaten. The credited energy determines fat-plus-water weight
+gain; fullness still measures the undiscounted portion, including the overeating
+ratio rule. Thirst and native food-poisoning risks remain unchanged.
+
 Eating and inventory calorie labels use the adjusted values. Saving and native cooking
 operate in native units before active definitions are reapplied. Cooking-menu prefab
 previews may still show native calories; finished inventory items use configured values.
-Disabling the option restores native food energy. Food mass, thirst effects, cooking,
+Those labels show food energy before the condition discount; for example, an item
+listed as 1,000 kcal at 50% condition credits 500 usable kcal when fully consumed.
+There is no separate menu switch for the condition rule.
+Disabling Realistic food calories restores the underlying native food values;
+the consumption-time condition discount still applies. Food mass, thirst effects, cooking,
 food poisoning, vitamin C and ruined-food rules remain native.
+
+The save fix guards both `GearItem.Serialize` and `FoodItem.Serialize` because
+TLD 2.61 copies food fields directly inside the gear save operation. Guarding only
+the component method allowed repeated conversion on reload. Existing affected
+whole fish are repaired only when their calorie inflation matches a large,
+near-exact repeated-conversion factor. Arbitrary large portions and ambiguous
+partial corruption are left unchanged; this is not a general food-save repair.
+The repair does not reset food condition or roll back energy already consumed.
 
 Values are based on [Health Canada](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/nutrient-data/nutrient-value-some-common-foods-2008.html),
 [USDA FoodData Central](https://fdc.nal.usda.gov/), and game-meat reference tables linked
@@ -281,8 +421,8 @@ reserve-insulation proxy, gradual fuel strain and retained activity heat.
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Body Thermoregulation | Yes | Enables the custom warmth simulation. Disabling resets thermal history. |
-| Walking warmth multiplier | 0.25x | Range 0.00–0.50, step 0.05; changes walking heat production only. |
-| Running warmth multiplier | 2.00x | Range 1.00–3.00, step 0.05; changes running heat production only. |
+| Walking warmth multiplier | 0.25x | Range 0.00–0.50, step 0.05; changes ordinary walking heat production only. |
+| Effort warmth multiplier | 2.00x | Range 1.00–3.00, step 0.05; changes heat production from running, climbing, towing and other physical work. Climbing and towing take priority over the game's walking flag; ordinary walking uses its own multiplier. |
 
 The warmth sliders remain the last two menu options. Both are disabled when
 thermoregulation is off; their configured values are preserved.
@@ -320,12 +460,17 @@ The debug row is hidden; its proposed settings switch remains commented out.
 
 **Simulation: complemented**
 
-ModData stores each survival game's reserves, nourishment score, retained activity/cold heat,
+The integrated persistence system stores each survival game's reserves, nourishment score, retained activity/cold heat,
 fuel strain, body-mass reference and tissue composition;
 older supported saves migrate without resetting reserves or introducing a weight jump.
 Movement sampling restarts after loading and needs no persistent history.
 
-ModSettings stores global menu choices. Editable simulation tables are exported on first
+Per-save files live in `<game>/Mods/SurvivalBody/Saves/<slot>.moddata`.
+When a private file does not yet exist, only SurvivalBody's entry is imported from
+the previous `<game>/Mods/ModData/<slot>.moddata` archive. The shared archive and
+other mods' entries remain unchanged; keep those archives when upgrading.
+
+The integrated settings system stores global menu choices in `<game>/Mods/SurvivalBody.json`. Editable simulation tables are exported on first
 launch to:
 
 - `<game>/Mods/SurvivalBody/FoodCalories.json`
@@ -350,8 +495,7 @@ Prioritize consistency and gameplay calibration before adding further physiologi
 
 ## Installation and build
 
-The tested baseline is Windows x64, TLD 2.61, MelonLoader 0.7.2,
-ModSettings 2.2.6 and ModData 1.6.5. See [DEPENDENCIES.md](DEPENDENCIES.md)
+The game/loader baseline is Windows x64, TLD 2.61 and MelonLoader 0.7.2. See [DEPENDENCIES.md](DEPENDENCIES.md)
 for download links, player installation, SDK requirements and the complete map
 of locally required external files. The standard 5 kg Well Fed benefit remains
 controlled by the game.
@@ -363,10 +507,22 @@ dotnet build ./SurvivalBody.sln -c Release
 ```
 
 The build outputs `src/SurvivalBody/bin/Release/net6.0/SurvivalBody.dll` and does not
-automatically deploy. All 148 external build DLLs belong directly in the repository's
+automatically deploy. All 146 external build DLLs belong directly in the repository's
 `.external/` root; no game-install path or `Local.Game.props` is required.
 External binaries, cached installers and build output are Git-ignored and are not
 included in source archives. Restore dependencies using the guide after cloning.
+
+For diagnostic builds, create an empty `<game>/UserData/survivalbody.debug` file
+before launching. Debug logs appear in `<game>/MelonLoader/Latest.log`, including
+food condition and its energy factor when eating begins. A **Debug** compilation
+also includes cooking diagnostics for duration, condition, mass, calories and
+calorie mappings. Remove the marker and restart to disable debug logging.
+
+Settings and save support are adapted from MIT-licensed ModSettings and ModData
+source and compiled into SurvivalBody. Their separate DLLs are excluded from build
+references and are not included in the release package. Keep them installed only
+if another mod requires them. Source revisions and licenses are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Source architecture
 
@@ -387,7 +543,9 @@ One C# project in `src/SurvivalBody`, separated by namespace:
 | SurvivalBody | Loader entry point and identity. |
 | SurvivalBody.Game | Game integration and hook mapping. |
 | SurvivalBody.Game.Api | Native observations and operations. |
-| SurvivalBody.Game.UI | Native UI adapters. |
+| SurvivalBody.Game.UI.Gameplay | HUD, body information and activity-preview adapters. |
+| SurvivalBody.Game.UI.Settings | Integrated settings menu, controls and configuration persistence. |
+| SurvivalBody.Game.Persistence | Integrated save-slot storage and save/load hooks. |
 | SurvivalBody.Mod | Session, simulation and model state. |
 | SurvivalBody.Mod.Options | Settings and default JSON tables. |
 | SurvivalBody.Mod.Patches | Harmony behavior owned by the mod. |

@@ -1,0 +1,85 @@
+#nullable disable warnings // Preserve upstream nullable assumptions during source integration.
+// Adapted from ModSettings (MIT); see THIRD_PARTY_NOTICES.md.
+using Il2Cpp;
+using System.Reflection;
+using UnityEngine;
+
+namespace SurvivalBody.Game.UI.Settings {
+
+	internal class ModSettingsGUIBuilder : GUIBuilder {
+
+		internal static GameObject CreateModSettingsTab(Panel_OptionsMenu panel)
+        {
+			Transform pages = panel.transform.Find("Pages");
+			GameObject tab = UnityEngine.Object.Instantiate(panel.m_QualityTab, pages);
+			tab.name = "SurvivalBodySettings";
+
+			// foo
+			Transform titleDisplay = tab.transform.Find("TitleDisplay");
+			Transform arrow1 = titleDisplay.GetChild(0);
+			Transform label1 = titleDisplay.GetChild(1);
+			Transform arrow2 = titleDisplay.GetChild(2);
+			Transform label2 = titleDisplay.GetChild(3);
+
+			arrow2.gameObject.SetActive(false);
+			label2.gameObject.SetActive(false);
+
+
+
+            //Transform titleLabel = tab.transform.Find("TitleDisplay/Label");
+            UnityEngine.Object.Destroy(label1.GetComponent<UILocalize>());
+            label1.GetComponent<UILabel>().text = "SurvivalBody";
+
+            //panel.m_MainMenuItemTabs.Add(tab);
+            panel.m_Tabs.Add(tab);
+
+			return tab;
+		}
+
+		private readonly ModSettingsGUI settingsGUI;
+		private readonly MenuGroup menuGroup;
+		private readonly List<ModSettingsBase> tabSettings;
+
+		internal ModSettingsGUIBuilder(string modName, ModSettingsGUI settingsGUI) : this(modName, settingsGUI, settingsGUI.CreateModTab(modName)) { }
+
+		private ModSettingsGUIBuilder(string modName, ModSettingsGUI settingsGUI, ModTab modTab) : base(modTab.uiGrid, modTab.menuItems) {
+			this.settingsGUI = settingsGUI;
+			menuGroup = new MenuGroup(modName, settingsGUI);
+			tabSettings = modTab.modSettings;
+		}
+
+		internal override void AddSettings(ModSettingsBase modSettings) {
+			base.AddSettings(modSettings);
+			tabSettings.Add(modSettings);
+
+			menuGroup.NotifyChildAdded(modSettings.IsVisible());
+			modSettings.AddVisibilityListener((visible) => {
+				menuGroup.NotifyChildVisible(visible);
+			});
+		}
+
+		protected override void SetSettingsField(ModSettingsBase modSettings, FieldInfo field, object newValue) {
+			base.SetSettingsField(modSettings, field, newValue);
+			settingsGUI.NotifySettingsNeedConfirmation();
+		}
+
+		private class MenuGroup : Group {
+
+			private readonly string modName;
+			private readonly ModSettingsGUI modSettings;
+
+			internal MenuGroup(string modName, ModSettingsGUI modSettings) {
+				this.modName = modName;
+				this.modSettings = modSettings;
+			}
+
+			protected override void SetVisible(bool visible) {
+				if (visible) {
+					modSettings.AddModSelector(modName);
+				} else {
+					modSettings.RemoveModSelector(modName);
+				}
+			}
+		}
+	}
+}

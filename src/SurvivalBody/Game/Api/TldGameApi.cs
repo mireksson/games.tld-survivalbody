@@ -38,6 +38,8 @@ internal sealed class TldGameApi : IGameApi
     }
     public bool IsWalking => GameManager.GetPlayerManagerComponent().PlayerIsWalking();
     public bool IsSprinting => GameManager.GetPlayerManagerComponent().PlayerIsSprinting();
+    public bool IsClimbing => GameManager.GetPlayerManagerComponent().PlayerIsClimbing();
+    public bool IsTowing => TravoisExpenditureAdapter.IsTowing;
     // Use the game's effective clothing bonus, so its condition/wetness adjustments
     // feed retention without applying a second wetness penalty of our own.
     public float EffectiveClothingWarmth => GameManager.GetPlayerManagerComponent().m_WarmthBonusFromClothing;

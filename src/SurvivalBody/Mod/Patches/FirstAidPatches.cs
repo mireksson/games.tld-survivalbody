@@ -1,6 +1,6 @@
 using HarmonyLib;
 using Il2Cpp;
-using SurvivalBody.Game.UI;
+using SurvivalBody.Game.UI.Gameplay;
 
 namespace SurvivalBody.Mod.Patches;
 

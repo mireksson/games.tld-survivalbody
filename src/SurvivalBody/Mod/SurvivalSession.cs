@@ -37,7 +37,8 @@ internal sealed class SurvivalSession
     private HungerInput ReadInput(float? burnRate = null)
     {
         var reading = game.ReadHunger(burnRate);
-        return new(reading.Calories, reading.Capacity, reading.BurnPerHour);
+        return new(reading.Calories, reading.Capacity, reading.BurnPerHour,
+            ModOptions.Current.FullnessDepletionFactor);
     }
 
     internal void Update()
@@ -78,13 +79,13 @@ internal sealed class SurvivalSession
     private float GetActivityWarmthMultiplier()
     {
         var options = ModOptions.Current;
-        var fallback = game.IsSprinting ? 2f : game.IsWalking ? 0.25f : 2f;
-        var multiplier = game.IsSprinting ? options.RunningWarmthMultiplier
-            : game.IsWalking ? options.WalkingWarmthMultiplier : 2f;
+        // Pulling a travois still reports walking. Explicit effort activities win
+        // over that broad native movement flag, including during climbing.
+        var walking = game.IsWalking && !game.IsSprinting && !game.IsClimbing && !game.IsTowing;
+        var multiplier = walking ? options.WalkingWarmthMultiplier : options.EffortWarmthMultiplier;
         return float.IsFinite(multiplier)
-            ? game.IsSprinting ? Math.Clamp(multiplier, 1, 3)
-                : game.IsWalking ? Math.Clamp(multiplier, 0, 0.5f) : 2f
-            : fallback;
+            ? walking ? Math.Clamp(multiplier, 0, 0.5f) : Math.Clamp(multiplier, 1, 3)
+            : walking ? 0.25f : 2f;
     }
     // Disabled with the vanilla Well Fed override.
     // internal float GetCarryBonus() => Simulation.CarryBonus(ModOptions.Current.MaxCarryBonus);

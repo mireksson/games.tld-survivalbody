@@ -2,7 +2,7 @@ using Il2Cpp;
 using SurvivalBody.Mod;
 using UnityEngine;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 // Reuse the native radial artwork, sizing and orientation on every hunger status bar.
 // The clone belongs to the native hierarchy and is destroyed with its status bar.

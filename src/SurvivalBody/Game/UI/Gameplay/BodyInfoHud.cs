@@ -4,7 +4,7 @@ using SurvivalBody.Mod;
 using SurvivalBody.Mod.Options;
 using UnityEngine;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 // NGUI attachment and layout are isolated here, separate from the simulation.
 internal static class BodyInfoHud
@@ -75,13 +75,13 @@ internal static class BodyInfoHud
             // NGUI coordinates scale with the game's HUD. Leave room for the four
             // need circles and health bar to the left of this compact column.
             var y = 74f + (values.Length - 1) * 9f - index * 18f;
-            var title = CreateLabel(root, template, "Title_" + index, 278, UIWidget.Pivot.TopLeft,
-                new Vector3(280, y, 0));
+            var title = CreateLabel(root, template, "Title_" + index, 242, UIWidget.Pivot.TopLeft,
+                new Vector3(304, y, 0));
             title.text = BodyInfoStats.Labels[index];
             title.color = new Color(0.75f, 0.8f, 0.78f, 1);
             if (index >= 1) ShowTemperatureIcon(title);
             values[index] = CreateLabel(root, template, "Value_" + index, 112, UIWidget.Pivot.TopRight,
-                new Vector3(676, y, 0));
+                new Vector3(584, y, 0));
         }
     }
 

@@ -68,7 +68,7 @@ public sealed class BodyWarmthSimulation
         var fuelAvailable = Math.Clamp(storedCalories / 250, 0, 1);
         var producedHeat = EstimateExtraHeatWatts(input.BurnPerHour - coldThermogenesisPerHour,
             standingBurnPerHour) * fuelAvailable;
-        // Cold thermogenesis is heat, not exercise: no walking/running multiplier,
+        // Cold thermogenesis is heat, not exercise: no walking/effort multiplier,
         // and no second calorie debit. Retain it in its own saved channel.
         var targetColdHeat = coldThermogenesisPerHour * WattsPerKcalPerHour * fuelAvailable;
         coldHeatWatts = Approach(coldHeatWatts, targetColdHeat, gameHours,

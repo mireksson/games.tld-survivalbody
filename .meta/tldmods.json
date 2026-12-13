@@ -6,28 +6,31 @@
   "mods": [
     {
       "type": "mod",
-      "version": "0.9.261212",
+      "version": "0.9.261214",
       "name": "SurvivalBody",
       "displayName": "SurvivalBody",
       "author": "mireksson",
       "previousAuthors": "",
       "released": "2026-12-12",
-      "updated": "2026-12-12",
-      "downloadURL": "https://github.com/mireksson/games.tld-survivalbody/releases/download/v0.9.261212/SurvivalBody-0.9.261212.zip",
+      "updated": "2026-12-14",
+      "downloadURL": "https://github.com/mireksson/games.tld-survivalbody/releases/download/v0.9.261214/SurvivalBody-0.9.261214.zip",
       "modURL": "https://github.com/mireksson/games.tld-survivalbody",
       "description": "Simplified body energy and warmth simulation. Separates fullness from stored energy, tracks body-weight change, and adjusts food calories and activity expenditure independently of difficulty. Adds cold thermogenesis, travois expenditure, clothing-dependent heat retention and gameplay HUD information.",
       "tags": "food, hunger, fullness, calories, metabolism, body weight, warmth, thermoregulation",
-      "categories": ["Gameplay", "Overhaul"],
+      "categories": [
+        "Gameplay",
+        "Overhaul"
+      ],
       "gameversion": [],
       "images": [
         "https://raw.githubusercontent.com/mireksson/games.tld-survivalbody/main/Images/survivalbody-gameplay-hud.png"
       ],
-      "dependencies": ["ModSettings", "ModData"],
+      "dependencies": [],
       "status": {
         "working": true,
         "beta": true,
-        "patchnotes": "First public preview: body energy, fullness, weight, activity expenditure, cold thermogenesis, travois costs and retained body warmth.",
-        "notes": "Windows x64 Survival Mode. Tested with TLD 2.61, MelonLoader 0.7.2, ModSettings 2.2.6 and ModData 1.6.5. Not fully tested or tuned for extended gameplay. Other hunger, calorie or temperature overhauls have not been verified together with SurvivalBody. Install the DLL from the ZIP into the game's Mods folder; retain the license notices. JSON defaults are exported on first launch.",
+        "patchnotes": "Configurable overeating fullness/weight ratio (default 33%) and fullness depletion; condition-adjusted energy with a 10% floor; effort warmth for climbing and towing; embedded settings/save support; food save/cooking conversion fix; tighter HUD and updated screenshot.",
+        "notes": "Windows x64 Survival Mode. Tested baseline: TLD 2.61 and MelonLoader 0.7.2. No separate ModSettings or ModData DLL required. Open Options > SurvivalBody. Not fully tested or tuned for extended gameplay; latest food-condition rule needs broader live verification. Other hunger, calorie or temperature overhauls have not been verified together. Install SurvivalBody.dll from the ZIP into Mods; retain license notices. JSON defaults are exported on first launch.",
         "issues": "Sleep/task previews omit additional cold-thermogenesis expenditure. Walking warmth and cold compensation need further gameplay calibration. Cooking-menu prefab previews may show native calories."
       },
       "testedon": {

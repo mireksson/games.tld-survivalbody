@@ -8,7 +8,7 @@ namespace SurvivalBody.Mod.Patches;
 
 internal static class SessionPersistence
 {
-    private static readonly ISaveStore Data = new ModDataSaveStore("SurvivalBody");
+    private static readonly ISaveStore Data = new ModDataStateStore("SurvivalBody");
     // Unknown/corrupt state must not be overwritten with a new default on the next autosave.
     private static bool maySave = true;
     internal static void Reset() => maySave = true;

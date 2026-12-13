@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 // Presentation data only; the engine supplies the calorie-to-weight result.
 internal readonly record struct BodyInfoReadout(double? WeightChangeKg)

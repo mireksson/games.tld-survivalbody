@@ -12,6 +12,12 @@ internal static class FoodCalorieAdapter
     private sealed record Mapping(FoodItem Food, float GameTotal, float GameDensity, float RealTotal, float RealDensity);
     private static readonly Dictionary<int, Mapping> Mappings = new();
 
+#if DEBUG
+    internal static string DescribeMapping(FoodItem food) => Mappings.TryGetValue(food.GetInstanceID(), out var mapping)
+        ? FormattableString.Invariant($"mapped=true nativeTotal={mapping.GameTotal:R} nativeDensity={mapping.GameDensity:R} realTotal={mapping.RealTotal:R} realDensity={mapping.RealDensity:R}")
+        : "mapped=false";
+#endif
+
     internal static void Apply(GearItem gear)
     {
         // Never mutate prefab assets: clones must begin with the native definition.
@@ -27,6 +33,14 @@ internal static class FoodCalorieAdapter
             || !float.IsFinite(food.m_CaloriesRemaining) || food.m_CaloriesRemaining < 0) return;
         var weight = gear.m_FoodWeight;
         var density = weight ? weight.m_CaloriesPerKG : 0;
+        // Repair only the measured whole-fish corruption signature. Arbitrary
+        // large meat portions and partially consumed food must not be clamped.
+        if (weight && FoodCalorieTable.TryRepairRepeatedConversion(food.m_CaloriesRemaining,
+            oldTotal, total / oldTotal, out var repaired))
+        {
+            DebugHelper.Log(FormattableString.Invariant($"Repaired repeated food conversion: {gear.name}, remaining={food.m_CaloriesRemaining:R} -> {repaired:R} native kcal."));
+            food.m_CaloriesRemaining = repaired;
+        }
         // Fish have a separate calorie-to-weight component. Use the same change of
         // units for both fields to preserve their physical weight and portion size.
         var realDensity = density * (total / oldTotal);
@@ -57,9 +71,14 @@ internal static class FoodCalorieAdapter
         foreach (var key in Mappings.Where(pair => !pair.Value.Food).Select(pair => pair.Key).ToArray()) Mappings.Remove(key);
     }
 
-    // Food serialization also runs outside GearItem.Serialize (e.g. scene persistence).
+    // Shared by BOTH GearItem.Serialize and FoodItem.Serialize. Native inlining
+    // means neither hook can replace the other (see SaveGearFood's regression note).
+    // Only the call that removes an active mapping owns runtime restoration.
+    // A nested component save sees native units and returns null; its finalizer
+    // must not Apply early while the outer save may still be copying fields.
     internal static GearItem? BeginSerialize(FoodItem food)
     {
+        if (!food) return null;
         var gear = food.GetComponent<GearItem>();
         if (!gear || !Mappings.ContainsKey(food.GetInstanceID())) return null;
         RestoreGameUnits(gear);

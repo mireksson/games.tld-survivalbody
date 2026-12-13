@@ -1,6 +1,7 @@
 using HarmonyLib;
 using Il2Cpp;
 using SurvivalBody.Game.Api;
+using SurvivalBody.Mod.Options;
 
 namespace SurvivalBody.Mod.Patches;
 
@@ -18,8 +19,12 @@ internal static class FoodCaloriePatches
         private static void Postfix(Hunger __instance, float? __state)
         {
             if (__state.HasValue)
-                SurvivalSession.Instance.Simulation.AddFoodEnergy(Math.Max(0,
-                    __instance.m_CurrentReserveCalories - __state.Value));
+            {
+                var consumed = Math.Max(0, __instance.m_CurrentReserveCalories - __state.Value);
+                BodyEnergyAdapter.CreditConsumedEnergy(consumed);
+                __instance.m_CurrentReserveCalories = FullnessRules.AfterEating(__state.Value, consumed,
+                    ModOptions.Current.OvereatingFullnessFactor);
+            }
         }
     }
 
@@ -30,9 +35,10 @@ internal static class FoodCaloriePatches
         {
             FullnessAdapter.BeginMeal();
             FoodCalorieAdapter.Apply(gi);
+            BodyEnergyAdapter.BeginFoodConsumption(gi ? gi.m_FoodItem : null!);
             energyBeforeEating = TotalEnergy;
             if (gi && gi.m_FoodItem)
-                DebugHelper.Log(FormattableString.Invariant($"Eating {gi.name}: remaining={gi.m_FoodItem.m_CaloriesRemaining:F3} kcal, base={gi.m_FoodItem.m_CaloriesTotal:F3} kcal, mass={gi.GetSingleItemWeightKG().ToQuantity(1):F4} kg."));
+                DebugHelper.Log(FormattableString.Invariant($"Eating {gi.name}: condition={gi.GetNormalizedCondition() * 100:F1}%, energyFactor={FoodEnergyRules.ConditionFactor(gi.GetNormalizedCondition()):F3}, remaining={gi.m_FoodItem.m_CaloriesRemaining:F3} kcal, base={gi.m_FoodItem.m_CaloriesTotal:F3} kcal, mass={gi.GetSingleItemWeightKG().ToQuantity(1):F4} kg."));
         }
         private static void Finalizer() => FullnessAdapter.RestoreCapacity();
     }
@@ -50,8 +56,11 @@ internal static class FoodCaloriePatches
     [HarmonyPatch(typeof(Hunger), nameof(Hunger.AddReserveCaloriesOverTime))]
     private static class ObserveFoodEnergy
     {
-        private static void Prefix(FoodItem fi, float calories, float timeSeconds) =>
+        private static void Prefix(FoodItem fi, float calories, float timeSeconds)
+        {
+            BodyEnergyAdapter.BeginFoodConsumption(fi);
             DebugHelper.Log(FormattableString.Invariant($"Food energy scheduled: {fi.name}, {calories:F3} kcal over {timeSeconds:F3} s; fullness={GameManager.GetHungerComponent().m_CurrentReserveCalories:F3}, capacity={GameManager.GetHungerComponent().m_MaxReserveCalories:F3}."));
+        }
     }
 
     [HarmonyPatch(typeof(GearItem), nameof(GearItem.Clone))]
@@ -82,10 +91,36 @@ internal static class FoodCaloriePatches
         private static void Finalizer(GearItem __instance) => FoodCalorieAdapter.Apply(__instance);
     }
 
+    // Keep BOTH serialization hooks: standalone component saves reach this method,
+    // but GearItem saves can bypass it entirely through native inlining (see below).
     [HarmonyPatch(typeof(FoodItem), nameof(FoodItem.Serialize))]
     private static class SaveFood
     {
         private static void Prefix(FoodItem __instance, out GearItem? __state) => __state = FoodCalorieAdapter.BeginSerialize(__instance);
+        private static void Finalizer(GearItem? __state)
+        {
+            if (__state) FoodCalorieAdapter.Apply(__state!);
+        }
+    }
+
+    // REGRESSION: repeated food conversion / enormous cooking times (2026-12-13).
+    // TLD 2.61 inlines FoodItem.Serialize inside GearItem.Serialize: the native
+    // implementation copies food fields directly, bypassing the component hook.
+    // Without this OUTER guard, realistic kcal leak into saves and are converted
+    // again on reload. Observed salmon had 467,693,340 kcal instead of ~7,233;
+    // the inflation matched seven extra factors of 1460/300. Cooking's calorie
+    // ratio then produced millions of minutes. Zero condition was not the cause
+    // of the conversion error, so never repair this by special-casing ruined food.
+    // Invariant: ALL serialized food values are native units; runtime values are
+    // restored exactly once by the guard that actually performed the conversion.
+    // Do not remove this hook as "redundant" with FoodItem.Serialize. When
+    // remapping game versions, verify both direct-field and component save paths,
+    // nested saves, partial portions, and repeated save/load cycles with no drift.
+    [HarmonyPatch(typeof(GearItem), nameof(GearItem.Serialize))]
+    private static class SaveGearFood
+    {
+        private static void Prefix(GearItem __instance, out GearItem? __state) =>
+            __state = FoodCalorieAdapter.BeginSerialize(__instance.m_FoodItem);
         private static void Finalizer(GearItem? __state)
         {
             if (__state) FoodCalorieAdapter.Apply(__state!);

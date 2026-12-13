@@ -4,7 +4,7 @@ using Il2CppTLD.SaveState;
 using SurvivalBody.Mod;
 using SurvivalBody.Mod.Options;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 // Read-only observations shared by the status panel and gameplay HUD.
 internal static class BodyInfoStats

@@ -13,6 +13,8 @@ internal interface IGameApi
     float ColdThermogenesisPerHour { get; }
     bool IsWalking { get; }
     bool IsSprinting { get; }
+    bool IsClimbing { get; }
+    bool IsTowing { get; }
     float NativeRunningWarmth { get; }
     float EffectiveClothingWarmth { get; }
     HungerReading ReadHunger(float? burnRate = null);

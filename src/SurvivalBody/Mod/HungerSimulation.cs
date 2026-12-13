@@ -1,6 +1,7 @@
 namespace SurvivalBody.Mod;
 
-public readonly record struct HungerInput(float Calories, float Capacity, float BurnPerHour)
+public readonly record struct HungerInput(float Calories, float Capacity, float BurnPerHour,
+    float FullnessDepletionMultiplier = FullnessRules.DefaultDepletionMultiplier)
 {
     // Fullness has extra room; nourishment still uses the normal meal capacity.
     public float NourishmentCapacity => Math.Min(Capacity, HungerRules.MaximumHungerCalories);
@@ -65,7 +66,7 @@ public sealed class HungerSimulation
         var expenditure = (double)input.BurnPerHour * gameHours;
         var unpaid = Energy.Spend(expenditure);
         var unfundedHours = input.BurnPerHour > 0 ? unpaid / input.BurnPerHour : 0;
-        return new HungerStep(Fullness.Spend(input.Calories, input.Capacity, expenditure),
+        return new HungerStep(Fullness.Spend(input.Calories, input.Capacity, expenditure, input.FullnessDepletionMultiplier),
             (float)(-5 * unfundedHours));
     }
 
@@ -76,13 +77,13 @@ public sealed class HungerSimulation
         WellFedScore = decay * WellFedScore + (1 - decay) * HungerRules.NourishmentTarget(hungerRatio);
     }
 
-    // Both values lose the same calories; fullness reaching zero does not stop expenditure.
+    // Predictions use the same fullness multiplier; reserves always lose actual expenditure.
     public HungerPrediction Predict(HungerInput input, float hours)
     {
         Validate(input, hours);
         var expenditure = (double)input.BurnPerHour * hours;
         return new(Math.Max(StoredCalories - expenditure, 0),
-            Fullness.Spend(input.Calories, input.Capacity, expenditure) / input.NourishmentCapacity);
+            Fullness.Spend(input.Calories, input.Capacity, expenditure, input.FullnessDepletionMultiplier) / input.NourishmentCapacity);
     }
 
     public BodyState Capture() => new()
@@ -116,7 +117,10 @@ public sealed class HungerSimulation
     private static void Validate(HungerInput input, float hours)
     {
         if (!float.IsFinite(hours) || hours < 0 || !float.IsFinite(input.Capacity) || input.Capacity <= 0
-            || !float.IsFinite(input.Calories) || !float.IsFinite(input.BurnPerHour) || input.BurnPerHour < 0)
+            || !float.IsFinite(input.Calories) || !float.IsFinite(input.BurnPerHour) || input.BurnPerHour < 0
+            || !float.IsFinite(input.FullnessDepletionMultiplier)
+            || input.FullnessDepletionMultiplier < FullnessRules.MinimumDepletionMultiplier
+            || input.FullnessDepletionMultiplier > FullnessRules.MaximumDepletionMultiplier)
             throw new ArgumentOutOfRangeException(nameof(input));
     }
 }

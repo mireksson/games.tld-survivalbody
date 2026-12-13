@@ -1,6 +1,6 @@
 
 #nullable disable
-using ModSettings;
+using SurvivalBody.Game.UI.Settings;
 using System.Globalization;
 using System.Reflection;
 
@@ -26,6 +26,8 @@ internal class ModOptions : JsonModSettings
     protected override void OnConfirm()
     {
         StartingBodyReserves = InitialStoredCalories.ToString("R", CultureInfo.InvariantCulture);
+        FullnessDepletionMultiplier = FullnessDepletionFactor;
+        OvereatingFullnessWeightRatio = Math.Clamp(OvereatingFullnessWeightRatio, 0, 100);
         NormalizeActivityRates();
         if (!BodyThermoregulation && SurvivalSession.HasInstance)
             SurvivalSession.Instance.Simulation.Warmth.Reset();
@@ -39,6 +41,22 @@ internal class ModOptions : JsonModSettings
     [Name("Realistic food calories")]
     [Description("Use the per-food values in Mods/SurvivalBody/FoodCalories.json. Partial portions retain their weight. Disable to restore the game's calorie values. Restart the game after editing the JSON file.")]
     public bool RealisticFoodCalories = true;
+
+    [Name("Overeating fullness/weight ratio")]
+    [Description("Fullness gained from food eaten above normal fullness. 0% adds no overeating fullness; 100% gives full credit. Normal eating is unchanged. All condition-adjusted energy still affects body reserves and weight. Default: 33%.")]
+    [Slider(0, 100, 101, NumberFormat = "{0}%")]
+    public int OvereatingFullnessWeightRatio = 33;
+
+    internal float OvereatingFullnessFactor => Math.Clamp(OvereatingFullnessWeightRatio, 0, 100) / 100f;
+
+    [Name("Fullness depletion multiplier")]
+    [Description("How quickly fullness decreases relative to calories spent. Above 1.00x creates room to eat sooner; below 1.00x keeps you full longer. Does not change energy expenditure, body-weight conversion or warmth. Applies during activity, sleep and accelerated tasks. Default: 1.00x.")]
+    [Slider(FullnessRules.MinimumDepletionMultiplier, FullnessRules.MaximumDepletionMultiplier, 11, NumberFormat = "{0:F2}x")]
+    public float FullnessDepletionMultiplier = FullnessRules.DefaultDepletionMultiplier;
+
+    internal float FullnessDepletionFactor => float.IsFinite(FullnessDepletionMultiplier)
+        ? Math.Clamp(FullnessDepletionMultiplier, FullnessRules.MinimumDepletionMultiplier, FullnessRules.MaximumDepletionMultiplier)
+        : FullnessRules.DefaultDepletionMultiplier;
 
     [Section("INFORMATION DISPLAY")]
     [Name("Show body information")]
@@ -134,19 +152,19 @@ internal class ModOptions : JsonModSettings
     public bool BodyThermoregulation = true;
 
     [Name("Walking warmth multiplier")]
-    [Description("Warmth produced by walking, relative to the base heat curve. Does not change calorie consumption. Default: 0.25x.")]
+    [Description("Warmth produced by ordinary walking, relative to the base heat curve. Towing and climbing use the Effort multiplier. Does not change calorie consumption. Default: 0.25x.")]
     [Slider(0f, 0.5f, 11, NumberFormat = "{0:F2}x")]
     public float WalkingWarmthMultiplier = 0.25f;
 
-    [Name("Running warmth multiplier")]
-    [Description("Warmth produced by sprinting, relative to the base heat curve. Does not change calorie consumption. Default: 2.00x.")]
+    [Name("Effort warmth multiplier")]
+    [Description("Warmth produced by running, climbing, towing and other physical work, relative to the base heat curve. Ordinary walking has its own multiplier. Does not change calorie consumption or cold thermogenesis. Default: 2.00x.")]
     [Slider(1f, 3f, 41, NumberFormat = "{0:F2}x")]
-    public float RunningWarmthMultiplier = 2f;
+    public float EffortWarmthMultiplier = 2f;
 
     protected override void OnChange(FieldInfo field, object oldValue, object newValue)
     {
         // Also reject keyboard/controller changes to an inactive warmth slider.
-        if (!BodyThermoregulation && field.Name is nameof(WalkingWarmthMultiplier) or nameof(RunningWarmthMultiplier))
+        if (!BodyThermoregulation && field.Name is nameof(WalkingWarmthMultiplier) or nameof(EffortWarmthMultiplier))
         {
             field.SetValue(this, oldValue);
             RefreshGUI();
@@ -170,6 +188,7 @@ internal class ModOptions : JsonModSettings
         Current.AddToModSettings("SurvivalBody");
         // Normalize saved fractional values as well as fresh JSON defaults.
         Current.NormalizeActivityRates();
+        Current.FullnessDepletionMultiplier = Current.FullnessDepletionFactor;
         Current.RefreshGUI();
     }
 }

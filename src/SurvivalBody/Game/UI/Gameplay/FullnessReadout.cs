@@ -1,7 +1,7 @@
 using Il2Cpp;
 using SurvivalBody.Mod;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 // Text follows the same two independent scales as the white and orange rings.
 internal static class FullnessReadout

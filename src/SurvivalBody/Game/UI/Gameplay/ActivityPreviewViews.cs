@@ -4,7 +4,7 @@ using SurvivalBody.Mod;
 using Il2Cpp;
 using UnityEngine;
 
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 /*
 	 * Lots of very similar code here because Hinterland creates lots of almost identical GUIs - but all

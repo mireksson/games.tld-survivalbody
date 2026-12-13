@@ -1,4 +1,4 @@
-namespace SurvivalBody.Game.UI;
+namespace SurvivalBody.Game.UI.Gameplay;
 
 // Latest raw diagnostic only; not a body-engine API or a gameplay event history.
 internal static class DebugInfoReadout
